@@ -19,29 +19,18 @@
   .section-head h2{ font-size:clamp(24px,2.6vw,30px); }
 
   /* ---------- Faculty ---------- */
-  .faculty-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-  @media (max-width:980px){ .faculty-grid{ grid-template-columns:1fr; } }
-  .faculty-card{
-    background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden;
-    display:flex; flex-direction:column;
-  }
-  @media (max-width:980px){ .faculty-card{ flex-direction:row; } }
-  @media (max-width:560px){ .faculty-card{ flex-direction:column; } }
-  .faculty-photo{ position:relative; aspect-ratio:4/3.3; overflow:hidden; background:var(--surface2); }
-  @media (max-width:980px){ .faculty-photo{ width:220px; flex:0 0 auto; aspect-ratio:auto; } }
-  @media (max-width:560px){ .faculty-photo{ width:auto; aspect-ratio:4/3.3; } }
-  .faculty-photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 22%; transition:transform .5s ease; }
-  .faculty-card:hover .faculty-photo img{ transform:scale(1.04); }
-  .faculty-photo .lab{
-    position:absolute; left:12px; bottom:12px; font-size:12.5px; font-weight:700; color:#fff;
-    background:rgba(6,32,56,.78); backdrop-filter:blur(6px); padding:6px 10px; border-radius:8px;
-  }
-  .faculty-body{ padding:20px 22px 22px; display:flex; flex-direction:column; gap:10px; }
-  .faculty-name{ font-size:21px; font-weight:700; letter-spacing:-.015em; margin:0; }
-  .faculty-role{ font-size:14px; color:var(--teal); font-weight:600; margin:0; }
-  .faculty-affil{ font-size:14px; color:var(--muted); margin:0; line-height:1.55; }
-  .chip-row{ display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
-  .chip{ font-size:12.5px; font-weight:600; color:var(--navy); background:var(--navySoft); padding:5px 10px; border-radius:999px; }
+  .faculty-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  @media (max-width:900px){ .faculty-grid{ grid-template-columns:1fr; } }
+  .faculty-card{ background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:12px; transition:border-color .2s; }
+  .faculty-card:hover{ border-color:var(--teal); }
+  .faculty-top{ display:flex; gap:14px; align-items:flex-start; }
+  .avatar{ width:76px; height:76px; border-radius:16px; flex:0 0 auto; overflow:hidden; box-shadow:0 0 0 3px var(--bg), 0 0 0 4px var(--teal); }
+  .avatar img{ width:100%; height:100%; object-fit:cover; object-position:50% 25%; }
+  .faculty-name{ font-size:17px; font-weight:700; letter-spacing:-.01em; margin:0; }
+  .faculty-role{ font-size:13px; color:var(--teal); font-weight:600; margin:2px 0 0; }
+  .faculty-affil{ font-size:13px; color:var(--muted); margin:0; line-height:1.5; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:6px; }
+  .chip{ font-size:12px; font-weight:600; color:var(--navy); background:var(--navySoft); padding:5px 10px; border-radius:999px; }
 
   /* ---------- Student filter ---------- */
   .filter{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:22px; }
@@ -139,31 +128,28 @@
       <div class="section-head"><h2>Faculty leads</h2></div>
       <div class="faculty-grid">
         <article class="faculty-card">
-          <div class="faculty-photo"><img src="../assets/team/imteaj.jpg" alt="Dr. Ahmed Imteaj" /><span class="lab">SPEED Lab</span></div>
-          <div class="faculty-body">
-            <h3 class="faculty-name">Dr. Ahmed Imteaj</h3>
-            <p class="faculty-role">Electrical Engineering and Computer Science</p>
-            <p class="faculty-affil">Director, SPEED Lab (Secure Prediction, Edge AI &amp; Multimodal LLM Lab). Faculty Fellow, FAU I&#8209;SMART.</p>
-            <div class="chip-row"><span class="chip">Artificial Intelligence</span><span class="chip">Edge AI</span><span class="chip">Multimodal LLMs</span><span class="chip">Generative AI</span></div>
+          <div class="faculty-top">
+            <div class="avatar"><img src="../assets/team/imteaj.jpg" alt="Dr. Ahmed Imteaj" /></div>
+            <div><h3 class="faculty-name">Dr. Ahmed Imteaj</h3><p class="faculty-role">Electrical Engineering and Computer Science</p></div>
           </div>
+          <p class="faculty-affil">Director, SPEED Lab (Secure Prediction, Edge AI &amp; Multimodal LLM Lab). Faculty Fellow, FAU I&#8209;SMART.</p>
+          <div class="chip-row"><span class="chip">Artificial Intelligence</span><span class="chip">Edge AI</span><span class="chip">Multimodal LLMs</span><span class="chip">Generative AI</span></div>
         </article>
         <article class="faculty-card">
-          <div class="faculty-photo"><img src="../assets/team/wakefield.jpg" alt="Dr. Stephanie Wakefield" /><span class="lab">VPT Lab</span></div>
-          <div class="faculty-body">
-            <h3 class="faculty-name">Dr. Stephanie Wakefield</h3>
-            <p class="faculty-role">Urban and Regional Planning</p>
-            <p class="faculty-affil">Director, Visual Planning Technology (VPT) Lab.</p>
-            <div class="chip-row"><span class="chip">Planning Technologies</span><span class="chip">Spatial Analytics</span><span class="chip">Coastal Resilience</span></div>
+          <div class="faculty-top">
+            <div class="avatar"><img src="../assets/team/wakefield.jpg" alt="Dr. Stephanie Wakefield" /></div>
+            <div><h3 class="faculty-name">Dr. Stephanie Wakefield</h3><p class="faculty-role">Urban and Regional Planning</p></div>
           </div>
+          <p class="faculty-affil">Director, Visual Planning Technology (VPT) Lab.</p>
+          <div class="chip-row"><span class="chip">Planning Technologies</span><span class="chip">Spatial Analytics</span><span class="chip">Coastal Resilience</span></div>
         </article>
         <article class="faculty-card">
-          <div class="faculty-photo"><img src="../assets/team/hallstrom.jpg" alt="Dr. Jason Hallstrom" /><span class="lab">I&#8209;SMART</span></div>
-          <div class="faculty-body">
-            <h3 class="faculty-name">Dr. Jason Hallstrom</h3>
-            <p class="faculty-role">Electrical Engineering and Computer Science</p>
-            <p class="faculty-affil">Executive Director, I&#8209;SMART (Institute for Smarter Cities, Spaces, and Health).</p>
-            <div class="chip-row"><span class="chip">Smart Cities</span><span class="chip">Infrastructure Resilience</span><span class="chip">Disaster Monitoring</span><span class="chip">Edge AI</span></div>
+          <div class="faculty-top">
+            <div class="avatar"><img src="../assets/team/hallstrom.jpg" alt="Dr. Jason Hallstrom" /></div>
+            <div><h3 class="faculty-name">Dr. Jason Hallstrom</h3><p class="faculty-role">Electrical Engineering and Computer Science</p></div>
           </div>
+          <p class="faculty-affil">Executive Director, I&#8209;SMART (Institute for Smarter Cities, Spaces, and Health).</p>
+          <div class="chip-row"><span class="chip">Smart Cities</span><span class="chip">Infrastructure Resilience</span><span class="chip">Disaster Monitoring</span><span class="chip">Edge AI</span></div>
         </article>
       </div>
     </section>

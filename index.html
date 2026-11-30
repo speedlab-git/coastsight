@@ -43,58 +43,98 @@
   .btn-outline-light{ border-color:rgba(255,255,255,.3); color:#fff; }
   .btn-outline-light:hover{ background:rgba(255,255,255,.08); }
 
-  /* ---------- Interactive scene ---------- */
-  .scene{ margin-top:44px; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:18px; align-items:stretch; }
-  @media (max-width:980px){ .scene{ grid-template-columns:1fr; } }
-  .scene-img{ position:relative; border-radius:18px; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.1); }
-  .scene-img img{ width:100%; height:auto; }
+  /* ---------- Interactive pipeline demo ---------- */
+  .scene{ margin-top:44px; display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:18px; align-items:start; }
+  @media (max-width:1040px){ .scene{ grid-template-columns:1fr; } }
+  .player{ display:flex; flex-direction:column; gap:12px; }
+  .viewport{ position:relative; border-radius:18px; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.1); aspect-ratio:1672/941; background:#000; }
+  .pan{ position:absolute; inset:0; transform-origin:50% 50%; transition:transform 1.4s cubic-bezier(.45,.05,.25,1); }
+  .pan img{ width:100%; height:100%; object-fit:cover; }
+  .viewport.gen .pan img{ filter:saturate(.2) blur(1.5px) brightness(.8); }
+  .viewport .pan img{ transition:filter .9s ease; }
+  .noise{ position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .4s;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px); mix-blend-mode:overlay; }
+  .viewport.gen .noise{ opacity:1; animation:roll .5s linear infinite; }
+  @keyframes roll{ to{ background-position:0 6px; } }
   .scan{
     position:absolute; top:0; bottom:0; left:0; width:90px; pointer-events:none; opacity:0;
     background:linear-gradient(90deg, transparent, rgba(11,192,207,.35) 85%, rgba(255,255,255,.9) 99%, transparent);
     mix-blend-mode:screen; transform:translateX(-100px);
-    animation:sweep 3.2s ease-in-out .6s 1 forwards;
   }
+  .viewport.scanning .scan{ animation:sweep 2.2s ease-in-out infinite; }
   @keyframes sweep{ 0%{ opacity:1; transform:translateX(-100px); } 92%{ opacity:1; } 100%{ opacity:0; transform:translateX(var(--w, 1000px)); } }
-  .hotspot{
-    position:absolute; transform:translate(-50%,-50%); width:30px; height:30px; border-radius:50%;
-    border:0; padding:0; cursor:pointer; background:transparent;
-  }
+  .hud{ position:absolute; left:12px; right:12px; top:12px; display:flex; justify-content:space-between; gap:8px; pointer-events:none; }
+  .live{ font:700 12px/1 var(--sans); color:#fff; background:rgba(6,32,56,.75); backdrop-filter:blur(6px); padding:7px 10px; border-radius:8px; display:inline-flex; align-items:center; gap:7px; }
+  .live i{ width:8px; height:8px; border-radius:50%; background:var(--teal-2); }
+  .live.rec i{ background:#FF5A5F; animation:blink 1s steps(1) infinite; }
+  .tc{ font:600 12px/1 ui-monospace, Menlo, monospace; color:#fff; background:rgba(6,32,56,.75); padding:7px 10px; border-radius:8px; }
+  .qa{ position:absolute; left:12px; right:12px; bottom:12px; background:rgba(6,32,56,.88); backdrop-filter:blur(8px); color:#fff; border-radius:12px; padding:12px 14px; font-size:14px; line-height:1.5; border-left:3px solid var(--amber); opacity:0; transform:translateY(8px); transition:opacity .25s, transform .25s; pointer-events:none; }
+  .qa.on{ opacity:1; transform:none; }
+  .qa b{ display:block; font-size:12.5px; color:var(--amber); margin-bottom:2px; }
+  .hotspot{ position:absolute; transform:translate(-50%,-50%); width:30px; height:30px; border-radius:50%; border:0; padding:0; cursor:pointer; background:transparent; }
   .hotspot::before, .hotspot::after{ content:""; position:absolute; inset:0; border-radius:50%; }
   .hotspot::before{ background:var(--amber); inset:9px; box-shadow:0 0 0 3px rgba(6,32,56,.55); transition:transform .2s; }
-  .hotspot::after{ border:2px solid var(--amber); opacity:0; animation:ping 2.4s ease-out 3s infinite; }
+  .hotspot::after{ border:2px solid var(--amber); opacity:0; animation:ping 2.4s ease-out 1s infinite; }
   .hotspot:hover::before{ transform:scale(1.25); }
   .hotspot[aria-pressed="true"]::before{ background:#fff; transform:scale(1.3); }
-  .hotspot[aria-pressed="true"]::after{ border-color:#fff; opacity:1; animation:none; inset:-4px; }
   @keyframes ping{ 0%{ transform:scale(.6); opacity:.9; } 80%,100%{ transform:scale(1.8); opacity:0; } }
-  .hotspot .tip{
-    position:absolute; left:50%; bottom:calc(100% + 6px); transform:translateX(-50%); white-space:nowrap;
-    background:var(--deep); color:#fff; font:600 12px/1 var(--sans); padding:6px 9px; border-radius:7px;
-    opacity:0; pointer-events:none; transition:opacity .15s;
-  }
-  .hotspot:hover .tip, .hotspot:focus-visible .tip{ opacity:1; }
+  .viewport.gen .hotspot{ opacity:0; pointer-events:none; }
+  .frames{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .frame{ position:relative; border:2px solid transparent; border-radius:12px; overflow:hidden; padding:0; cursor:pointer; background:#0c2a45; aspect-ratio:16/9; opacity:.35; transition:opacity .4s, border-color .2s, transform .2s; }
+  .frame.made{ opacity:1; }
+  .frame:hover{ transform:translateY(-2px); }
+  .frame[aria-current="true"]{ border-color:var(--amber); }
+  .frame span{ position:absolute; inset:0; background-image:url(assets/coastsight-hero.jpg); background-size:300% auto; background-repeat:no-repeat; }
+  .frame em{ position:absolute; left:6px; bottom:6px; font:600 11px/1.2 var(--sans); font-style:normal; color:#fff; background:rgba(6,32,56,.8); padding:4px 6px; border-radius:6px; text-align:left; }
+  @media (max-width:560px){ .frame em{ font-size:9.5px; padding:3px 4px; } }
 
-  .readout{
-    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:18px;
-    padding:20px; display:flex; flex-direction:column; gap:12px; min-height:240px;
-  }
-  .readout h2{ margin:0; font-size:19px; letter-spacing:-.01em; color:#fff; }
-  .readout .ask{ font-size:13.5px; color:rgba(255,255,255,.62); margin:0; }
-  .readout .answer{
-    font-size:15.5px; line-height:1.6; color:#fff; margin:0; min-height:5.5em;
-    border-left:2px solid var(--amber); padding-left:12px;
-  }
-  .readout .answer.idle{ color:rgba(255,255,255,.62); border-left-color:rgba(255,255,255,.2); }
-  .caret{ display:inline-block; width:.5em; height:1.05em; background:var(--amber); vertical-align:-.15em; margin-left:2px; animation:blink 1s steps(1) infinite; }
+  .console{ background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:20px; display:flex; flex-direction:column; gap:14px; }
+  .con-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .con-head h2{ margin:0; font-size:19px; letter-spacing:-.01em; color:#fff; line-height:1.2; }
+  .run{ font:700 14px/1 var(--sans); color:var(--deep); background:var(--amber); border:0; border-radius:999px; padding:11px 16px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; white-space:nowrap; transition:transform .15s, box-shadow .15s; }
+  .run:hover{ transform:translateY(-1px); box-shadow:0 8px 20px rgba(242,165,65,.35); }
+  .run[disabled]{ opacity:.6; cursor:progress; transform:none; box-shadow:none; }
+  .steps{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+  .steps button{ width:100%; text-align:left; font:600 12.5px/1.2 var(--sans); color:rgba(255,255,255,.62); background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:9px 8px 8px; cursor:pointer; position:relative; overflow:hidden; }
+  .steps button b{ display:block; font:700 15px/1 var(--display); margin-bottom:4px; color:rgba(255,255,255,.45); }
+  .steps button .bar{ position:absolute; left:0; bottom:0; height:3px; width:0; background:var(--teal-2); transition:width .2s linear; }
+  .steps button.done{ color:#fff; }
+  .steps button.done b{ color:var(--teal-2); }
+  .steps button.done .bar{ width:100%; }
+  .steps button[aria-current="true"]{ color:#fff; border-color:rgba(242,165,65,.7); background:rgba(242,165,65,.1); }
+  .steps button[aria-current="true"] b{ color:var(--amber); }
+  @media (max-width:1040px){ .stage{ min-height:0 !important; } }
+  .stage{ min-height:300px; color:#fff; font-size:14.5px; line-height:1.55; }
+  .stage h3{ margin:0 0 6px; font-size:16.5px; color:#fff; }
+  .stage .muted{ color:rgba(255,255,255,.66); margin:0 0 12px; }
+  .prompt{ font:500 14px/1.5 ui-monospace, Menlo, monospace; background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:10px 12px; color:#d9f6f8; min-height:4.6em; }
+  .meter{ margin-top:12px; }
+  .meter .row{ display:flex; justify-content:space-between; font-size:12.5px; color:rgba(255,255,255,.7); margin-bottom:5px; }
+  .meter .track{ height:8px; border-radius:999px; background:rgba(255,255,255,.1); overflow:hidden; }
+  .meter .fill{ height:100%; width:0; border-radius:999px; background:linear-gradient(90deg, var(--teal-2), var(--amber)); transition:width .15s linear; }
+  .kpis{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+  .kpis div{ background:rgba(255,255,255,.06); border-radius:10px; padding:9px 10px; font-size:11.5px; color:rgba(255,255,255,.65); }
+  .kpis b{ display:block; font:700 18px/1.1 var(--display); color:#fff; margin-bottom:2px; }
+  .loss{ width:100%; height:110px; background:rgba(0,0,0,.22); border-radius:10px; border:1px solid rgba(255,255,255,.08); }
+  .events{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .events li{ display:grid; grid-template-columns:52px 1fr; gap:10px; padding:9px 10px; border-radius:10px; background:rgba(255,255,255,.05); cursor:pointer; border:1px solid transparent; }
+  .events li:hover{ border-color:rgba(255,255,255,.18); }
+  .events li.on{ border-color:rgba(242,165,65,.6); background:rgba(242,165,65,.08); }
+  .events time{ font:600 12.5px/1.5 ui-monospace, Menlo, monospace; color:var(--amber); }
+  .report{ background:#fff; color:var(--text); border-radius:12px; padding:14px 16px; font-size:13.5px; }
+  .report h3{ color:var(--navy); font-size:16px; margin:0 0 2px; }
+  .report .meta{ font-size:12px; color:var(--muted); margin-bottom:10px; }
+  .sev{ display:inline-block; font:700 11.5px/1 var(--sans); color:#fff; background:#C0392B; padding:5px 8px; border-radius:6px; margin-right:6px; }
+  .report ul{ margin:6px 0 0; padding-left:18px; }
+  .report li{ margin-bottom:3px; }
+  .report .k{ font-weight:700; color:var(--navy); margin-top:10px; font-size:12.5px; }
+  .dl{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .dl button{ font:700 13.5px/1 var(--sans); border-radius:999px; padding:10px 14px; cursor:pointer; border:1px solid rgba(255,255,255,.3); background:transparent; color:#fff; }
+  .dl button.primary{ background:#fff; color:var(--deep); border-color:#fff; }
+  .console .fine{ font-size:11.5px; color:rgba(255,255,255,.5); margin:0; line-height:1.45; }
+  .console .fine a{ color:rgba(255,255,255,.7); }
+  .fadein{ animation:fadein .35s ease; }
   @keyframes blink{ 50%{ opacity:0; } }
-  .chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
-  .chips button{
-    font:600 12.5px/1 var(--sans); color:#fff; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
-    padding:7px 10px; border-radius:999px; cursor:pointer;
-  }
-  .chips button:hover{ background:rgba(255,255,255,.14); }
-  .chips button[aria-pressed="true"]{ background:var(--amber); color:var(--deep); border-color:var(--amber); }
-  .readout .fine{ font-size:11.5px; color:rgba(255,255,255,.5); margin:0; line-height:1.45; }
-  .readout .fine a{ color:rgba(255,255,255,.7); }
 
   /* ---------- Pipeline ---------- */
   .pipeline-head{ max-width:620px; margin-bottom:28px; }
@@ -201,30 +241,43 @@
         </div>
 
         <div class="scene">
-          <div class="scene-img">
-            <img src="assets/coastsight-hero.jpg" width="1672" height="941" alt="Coastal city after a hurricane: flooded roads, a collapsed bridge, rescue boats and emergency vehicles, with diffusion and vision-language AI analysis overlays" />
-            <div class="scan" aria-hidden="true"></div>
-            <button class="hotspot" data-k="bridge"   style="left:63%;top:39%;" aria-pressed="false"><span class="tip">Damaged bridge</span></button>
-            <button class="hotspot" data-k="boat"     style="left:40%;top:75%;" aria-pressed="false"><span class="tip">Rescue boat</span></button>
-            <button class="hotspot" data-k="vehicle"  style="left:59.5%;top:65%;" aria-pressed="false"><span class="tip">Emergency vehicle</span></button>
-            <button class="hotspot" data-k="flood"    style="left:61%;top:83%;" aria-pressed="false"><span class="tip">Flooded road</span></button>
-            <button class="hotspot" data-k="blocked"  style="left:69.5%;top:73%;" aria-pressed="false"><span class="tip">Blocked road</span></button>
-            <button class="hotspot" data-k="synthetic" style="left:21%;top:58%;" aria-pressed="false"><span class="tip">Generated frames</span></button>
+          <div class="player">
+            <div class="viewport" id="vp">
+              <div class="pan" id="pan">
+                <img src="assets/coastsight-hero.jpg" width="1672" height="941" alt="Coastal city after a hurricane: flooded roads, a collapsed bridge, rescue boats and emergency vehicles, with diffusion and vision-language AI analysis overlays" />
+                <button class="hotspot" data-k="bridge"   style="left:63%;top:39%;" aria-pressed="false" aria-label="Damaged bridge"></button>
+                <button class="hotspot" data-k="boat"     style="left:40%;top:75%;" aria-pressed="false" aria-label="Rescue boat"></button>
+                <button class="hotspot" data-k="vehicle"  style="left:59.5%;top:65%;" aria-pressed="false" aria-label="Emergency vehicle"></button>
+                <button class="hotspot" data-k="flood"    style="left:61%;top:83%;" aria-pressed="false" aria-label="Flooded road"></button>
+                <button class="hotspot" data-k="blocked"  style="left:69.5%;top:73%;" aria-pressed="false" aria-label="Blocked road"></button>
+                <button class="hotspot" data-k="synthetic" style="left:21%;top:58%;" aria-pressed="false" aria-label="Generated frames"></button>
+              </div>
+              <div class="noise" aria-hidden="true"></div>
+              <div class="scan" aria-hidden="true"></div>
+              <div class="hud" aria-hidden="true"><span class="live" id="live"><i></i><span id="liveTxt">Scenario ready</span></span><span class="tc" id="tc">00:00 / 04:30</span></div>
+              <div class="qa" id="qa" aria-live="polite"></div>
+            </div>
+            <div class="frames" id="frames">
+              <button class="frame" data-f="0" aria-label="Frame 00:00, heavy rain and flooding"><span style="background-position:12% 40%;"></span><em>00:00 Flooding</em></button>
+              <button class="frame" data-f="1" aria-label="Frame 01:15, bridge damage"><span style="background-position:68% 45%;"></span><em>01:15 Bridge</em></button>
+              <button class="frame" data-f="2" aria-label="Frame 02:45, rescue operations"><span style="background-position:38% 82%;"></span><em>02:45 Rescue</em></button>
+              <button class="frame" data-f="3" aria-label="Frame 04:10, emergency response"><span style="background-position:62% 70%;"></span><em>04:10 Response</em></button>
+            </div>
           </div>
 
-          <aside class="readout" aria-live="polite">
-            <h2>Ask the scene</h2>
-            <p class="ask" id="ask">Pick a marker on the image, or a detection below.</p>
-            <p class="answer idle" id="answer">CoastSight's vision-language models are being built to look at disaster footage and describe, in plain words, what responders need to know.</p>
-            <div class="chips" id="chips">
-              <button data-k="bridge" aria-pressed="false">Damaged bridge</button>
-              <button data-k="boat" aria-pressed="false">Rescue boat</button>
-              <button data-k="vehicle" aria-pressed="false">Emergency vehicle</button>
-              <button data-k="flood" aria-pressed="false">Flooded road</button>
-              <button data-k="blocked" aria-pressed="false">Blocked road</button>
-              <button data-k="synthetic" aria-pressed="false">Generated frames</button>
+          <aside class="console" aria-label="Pipeline demo">
+            <div class="con-head">
+              <h2>From synthetic video to incident report</h2>
+              <button class="run" id="run"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Run pipeline</span></button>
             </div>
-            <p class="fine">Illustrative answers showing the kind of output the team is working toward. Figure: <a href="https://www.fau.edu/vip/projects/coastsight-coastal-ai-disaster-intelligence-/" target="_blank" rel="noopener">FAU VIP Program</a>.</p>
+            <ol class="steps" id="steps">
+              <li><button data-s="0"><b>1</b>Generate video<span class="bar"></span></button></li>
+              <li><button data-s="1"><b>2</b>Train VLM<span class="bar"></span></button></li>
+              <li><button data-s="2"><b>3</b>Summarize<span class="bar"></span></button></li>
+              <li><button data-s="3"><b>4</b>Report<span class="bar"></span></button></li>
+            </ol>
+            <div class="stage" id="stage" aria-live="polite"></div>
+            <p class="fine">A simulated walkthrough of the workflow CoastSight is building toward: numbers and text are illustrative. Figure: <a href="https://www.fau.edu/vip/projects/coastsight-coastal-ai-disaster-intelligence-/" target="_blank" rel="noopener">FAU VIP Program</a>.</p>
           </aside>
         </div>
       </div>
@@ -334,36 +387,191 @@
 
 <script>
 (function(){
-  const answers = {
-    bridge:   ["What happened to the bridge?", "A section of the coastal bridge has collapsed into the water. Treat the crossing as closed and route vehicles around it."],
-    boat:     ["What is this boat doing?", "An inflatable rescue boat with several responders is moving through floodwater toward the shore, likely to reach stranded residents."],
-    vehicle:  ["Can emergency vehicles get through?", "An ambulance and a fire truck are moving along a partly flooded street. Water looks shallow enough here, but the road ahead is deeper."],
-    flood:    ["Is this road passable?", "The road is submerged along most of its length. The water looks too deep for ordinary cars; mark it unsafe."],
-    blocked:  ["What's blocking this road?", "Stalled vehicles and debris block this stretch. Responders will need another route or clearing equipment."],
-    synthetic:["Are these frames real?", "No. These frames are generated from a text prompt, creating realistic training footage for situations where real video is scarce."]
-  };
-  const ask = document.getElementById('ask'), out = document.getElementById('answer');
-  const controls = document.querySelectorAll('[data-k]');
+  const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const si=document.querySelector('.scene-img'); si.style.setProperty('--w', si.offsetWidth+'px');
-  let timer;
-  function show(k){
-    controls.forEach(c => c.setAttribute('aria-pressed', c.dataset.k === k ? 'true' : 'false'));
-    const [q, a] = answers[k];
-    ask.textContent = q;
-    out.classList.remove('idle');
-    clearInterval(timer);
-    if (reduce){ out.textContent = a; return; }
-    let i = 0; out.textContent = '';
-    const caret = document.createElement('span'); caret.className = 'caret';
-    const text = document.createTextNode(''); out.append(text, caret);
-    timer = setInterval(() => {
-      i += 2; text.data = a.slice(0, i);
-      if (i >= a.length){ clearInterval(timer); setTimeout(() => caret.remove(), 1200); }
-    }, 18);
+  const sleep = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 60) : ms));
+  const vp = $('vp'), pan = $('pan'), stage = $('stage'), qa = $('qa');
+  const setW = () => vp.style.setProperty('--w', vp.offsetWidth + 'px'); setW(); addEventListener('resize', setW);
+
+  const PROMPT = "Hurricane storm surge floods a coastal city at golden hour. A bridge collapses; rescue boats and ambulances respond along flooded streets.";
+  const KEY = [
+    { t:"00:00", s:0,   z:[1.55, 22, 45], title:"Heavy rain and flooding", text:"Storm surge pushes water across the waterfront and low-lying streets." },
+    { t:"01:15", s:75,  z:[1.9, 63, 42],  title:"Bridge damage", text:"A span of the coastal bridge collapses into the water; the crossing is cut off." },
+    { t:"02:45", s:165, z:[1.9, 40, 78],  title:"Rescue operations", text:"Inflatable rescue boats carry responders toward stranded residents." },
+    { t:"04:10", s:250, z:[1.8, 62, 70],  title:"Emergency response", text:"Ambulances and fire trucks move through partly flooded streets; one road is blocked." }
+  ];
+  const ANS = {
+    bridge:["Damaged bridge","A section of the coastal bridge has collapsed into the water. Treat the crossing as closed and reroute traffic."],
+    boat:["Rescue boat","An inflatable rescue boat with several responders is heading toward the shore, likely to reach stranded residents."],
+    vehicle:["Emergency vehicle","An ambulance is moving along a partly flooded street. Water looks passable here but deeper ahead."],
+    flood:["Flooded road","The road is submerged along most of its length. Too deep for ordinary cars; mark it unsafe."],
+    blocked:["Blocked road","Stalled vehicles and debris block this stretch. Responders need another route or clearing equipment."],
+    synthetic:["Generated frames","These frames are synthetic, generated from a text prompt to create training footage where real video is scarce."]
+  };
+  const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+  const setLive = (txt, rec) => { $('liveTxt').textContent = txt; $('live').classList.toggle('rec', !!rec); };
+  const frames = [...document.querySelectorAll('.frame')];
+
+  function focus(i){
+    const k = KEY[i]; const [z,x,y] = k.z;
+    pan.style.transformOrigin = x + '% ' + y + '%';
+    pan.style.transform = 'scale(' + z + ')';
+    frames.forEach((f,j) => f.setAttribute('aria-current', j===i ? 'true' : 'false'));
+    $('tc').textContent = k.t + ' / 04:30';
+    document.querySelectorAll('.events li').forEach((li,j) => li.classList.toggle('on', j===i));
   }
-  controls.forEach(c => c.addEventListener('click', () => show(c.dataset.k)));
-  document.querySelectorAll('.hotspot').forEach(h => h.setAttribute('aria-label', h.querySelector('.tip').textContent));
+  function wide(){ pan.style.transform = 'scale(1)'; frames.forEach(f => f.setAttribute('aria-current','false')); }
+
+  let qaTimer;
+  function ask(k){
+    const [label, a] = ANS[k];
+    document.querySelectorAll('.hotspot').forEach(h => h.setAttribute('aria-pressed', h.dataset.k===k ? 'true' : 'false'));
+    qa.innerHTML = '<b>VLM: ' + label + '</b>' + a; qa.classList.add('on');
+    clearTimeout(qaTimer); qaTimer = setTimeout(() => qa.classList.remove('on'), 6000);
+  }
+  document.querySelectorAll('.hotspot').forEach(h => h.addEventListener('click', e => { e.stopPropagation(); ask(h.dataset.k); }));
+  frames.forEach((f,i) => f.addEventListener('click', () => { f.classList.add('made'); focus(i); }));
+
+  // ---------- stages ----------
+  const stepBtns = [...document.querySelectorAll('#steps button')];
+  let done = [false,false,false,false], token = 0;
+  function mark(i){ stepBtns.forEach((b,j) => { b.setAttribute('aria-current', j===i ? 'true' : 'false'); b.classList.toggle('done', done[j]); }); }
+  function bar(i, p){ stepBtns[i].querySelector('.bar').style.width = (p*100) + '%'; }
+
+  const VIEWS = {
+    0: () => `<h3>Generate disaster video</h3><p class="muted">A text-to-video model turns a written scenario into synthetic footage.</p>
+      <div class="prompt" id="pr"></div>
+      <div class="meter"><div class="row"><span>Rendering frames</span><span id="fr">0 / 270</span></div><div class="track"><div class="fill" id="f0"></div></div></div>`,
+    1: () => `<h3>Train the vision-language model</h3><p class="muted">Synthetic clips and captions teach the VLM to recognize hazards and describe them.</p>
+      <svg class="loss" viewBox="0 0 300 110" preserveAspectRatio="none" aria-label="Training loss falling over time"><polyline id="lossLine" fill="none" stroke="#0BC0CF" stroke-width="2.5" stroke-linejoin="round" points=""/></svg>
+      <div class="kpis"><div><b id="ep">0/5</b>Epoch</div><div><b id="ls">2.40</b>Loss</div><div><b id="ac">0%</b>Scene accuracy</div></div>`,
+    2: () => `<h3>Summarize the incident</h3><p class="muted">The model watches the clip and writes a timestamped summary. Tap an event to jump to it.</p>
+      <ol class="events" id="ev"></ol>`,
+    3: () => `<div class="report fadein" id="rep">
+        <h3>Incident report: coastal storm surge</h3>
+        <div class="meta">Synthetic scenario · Clip length 04:30 · Generated by CoastSight demo</div>
+        <span class="sev">Severity: High</span><span style="font-size:12.5px;color:var(--muted)">4 events · 3 hazards flagged</span>
+        <div class="k">Summary</div>
+        <div>Storm surge flooded the waterfront, a bridge span collapsed, and responders launched boat and ambulance operations across flooded streets.</div>
+        <div class="k">Recommended actions</div>
+        <ul><li>Close the bridge crossing and post detours.</li><li>Keep cars off submerged roads; route ambulances around the blocked street.</li><li>Prioritize boat rescues near the shoreline.</li></ul>
+      </div>
+      <div class="dl"><button class="primary" id="dlHtml">Download report</button><button id="dlTxt">Download as text</button></div>`
+  };
+
+  async function play(i, my){
+    stage.innerHTML = VIEWS[i](); stage.firstElementChild && stage.classList.add('fadein');
+    mark(i);
+    if (i === 0){
+      vp.classList.add('gen'); setLive('Generating video', true); wide();
+      frames.forEach(f => f.classList.remove('made'));
+      const pr = $('pr');
+      for (let c = 0; c <= PROMPT.length; c += 3){ if (my !== token) return; pr.textContent = PROMPT.slice(0,c); await sleep(16); }
+      pr.textContent = PROMPT;
+      for (let n = 0; n <= 270; n += 6){
+        if (my !== token) return;
+        $('fr').textContent = n + ' / 270'; $('f0').style.width = (n/270*100) + '%'; bar(0, n/270);
+        const k = KEY.findIndex((kk,j) => n >= kk.s && (j===3 || n < KEY[j+1].s));
+        if (k > -1 && !frames[k].classList.contains('made')){ frames[k].classList.add('made'); focus(k); }
+        $('tc').textContent = fmt(n) + ' / 04:30';
+        await sleep(45);
+      }
+      vp.classList.remove('gen'); setLive('Clip generated'); wide();
+    }
+    if (i === 1){
+      vp.classList.add('scanning'); setLive('Training on synthetic clips');
+      const pts = []; let loss = 2.4;
+      for (let s = 0; s <= 60; s++){
+        if (my !== token) return;
+        loss = Math.max(.32, loss * .955 + (Math.random()-.5)*.05);
+        pts.push((s*5) + ',' + (105 - (loss/2.5)*100).toFixed(1));
+        $('lossLine').setAttribute('points', pts.join(' '));
+        $('ep').textContent = Math.min(5, 1 + Math.floor(s/12)) + '/5';
+        $('ls').textContent = loss.toFixed(2);
+        $('ac').textContent = Math.round(48 + (s/60)*43) + '%';
+        bar(1, s/60);
+        await sleep(55);
+      }
+      vp.classList.remove('scanning'); setLive('Model ready');
+    }
+    if (i === 2){
+      setLive('Analyzing clip');
+      const ev = $('ev');
+      for (let k = 0; k < KEY.length; k++){
+        if (my !== token) return;
+        const li = document.createElement('li'); li.className = 'fadein';
+        li.innerHTML = '<time>' + KEY[k].t + '</time><div><b>' + KEY[k].title + '.</b> <span></span></div>';
+        li.addEventListener('click', () => focus(k));
+        ev.append(li); focus(k);
+        const sp = li.querySelector('span'), t = KEY[k].text;
+        for (let c = 0; c <= t.length; c += 3){ if (my !== token) return; sp.textContent = t.slice(0,c); await sleep(14); }
+        sp.textContent = t; bar(2, (k+1)/KEY.length);
+        await sleep(450);
+      }
+      setLive('Summary ready');
+    }
+    if (i === 3){
+      wide(); setLive('Report ready'); bar(3, 1);
+      $('dlHtml').addEventListener('click', () => download('html'));
+      $('dlTxt').addEventListener('click', () => download('txt'));
+    }
+    if (my === token){ done[i] = true; mark(i); }
+  }
+
+  async function runAll(){
+    const my = ++token; const btn = $('run');
+    btn.disabled = true; btn.querySelector('span').textContent = 'Running…';
+    done = [false,false,false,false]; stepBtns.forEach((b,j) => bar(j,0));
+    for (let i = 0; i < 4; i++){ await play(i, my); if (my !== token) return; await sleep(500); }
+    btn.disabled = false; btn.querySelector('span').textContent = 'Run again';
+  }
+  $('run').addEventListener('click', runAll);
+  stepBtns.forEach((b,i) => b.addEventListener('click', () => {
+    const my = ++token; $('run').disabled = false; $('run').querySelector('span').textContent = 'Run pipeline';
+    vp.classList.remove('gen','scanning');
+    if (i > 0) frames.forEach(f => f.classList.add('made'));
+    play(i, my);
+  }));
+
+  // Idle state
+  stage.innerHTML = `<h3>Watch the full workflow</h3><p class="muted">Press <b style="color:#fff">Run pipeline</b> to generate a synthetic disaster clip, train a vision-language model on it, summarize the incident, and produce a report you can download.</p>
+    <p class="muted">Or tap the amber markers on the image to ask the model about part of the scene.</p>`;
+  mark(-1); frames.forEach(f => f.classList.add('made'));
+
+  function download(kind){
+    const date = new Date().toISOString().slice(0,10);
+    const ev = KEY.map(k => ({t:k.t, title:k.title, text:k.text}));
+    const actions = ["Close the bridge crossing and post detours.","Keep cars off submerged roads; route ambulances around the blocked street.","Prioritize boat rescues near the shoreline."];
+    let blob, name;
+    if (kind === 'txt'){
+      const txt = ["COASTSIGHT INCIDENT REPORT (SIMULATED DEMO)", "Generated: " + date, "Scenario: " + PROMPT, "Severity: High", "",
+        "SUMMARY", "Storm surge flooded the waterfront, a bridge span collapsed, and responders launched boat and ambulance operations across flooded streets.", "",
+        "TIMELINE", ...ev.map(e => e.t + "  " + e.title + ". " + e.text), "",
+        "HAZARDS FLAGGED", "- Bridge collapse", "- Flooded roads", "- Blocked road", "",
+        "RECOMMENDED ACTIONS", ...actions.map(a => "- " + a), "",
+        "Note: This report was produced by a simulated demo on a synthetic scenario. It is illustrative and not based on a real incident."].join("\n");
+      blob = new Blob([txt], {type:'text/plain'}); name = 'coastsight-incident-report.txt';
+    } else {
+      const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CoastSight incident report</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#132435;max-width:760px;margin:40px auto;padding:0 24px;line-height:1.55}
+header{border-bottom:3px solid #007480;padding-bottom:14px;margin-bottom:20px}h1{margin:0;color:#0A2F52;font-size:26px}.meta{color:#49606B;font-size:14px}
+.sev{display:inline-block;background:#C0392B;color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:6px;margin-top:10px}
+h2{color:#0A2F52;font-size:17px;margin:26px 0 8px}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #CDE1E5;padding:8px 6px;vertical-align:top}
+td:first-child{font-family:ui-monospace,Menlo,monospace;color:#007480;width:70px}.note{margin-top:30px;font-size:12.5px;color:#49606B;border-top:1px solid #CDE1E5;padding-top:12px}
+.prompt{background:#EFF6F8;border-radius:8px;padding:10px 12px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px}</style></head><body>
+<header><h1>Incident report: coastal storm surge</h1><div class="meta">CoastSight · Simulated demo · Generated ${date} · Clip length 04:30</div><span class="sev">Severity: High</span></header>
+<h2>Scenario prompt</h2><div class="prompt">${PROMPT}</div>
+<h2>Summary</h2><p>Storm surge flooded the waterfront, a bridge span collapsed, and responders launched boat and ambulance operations across flooded streets.</p>
+<h2>Timeline</h2><table>${ev.map(e => `<tr><td>${e.t}</td><td><b>${e.title}.</b> ${e.text}</td></tr>`).join('')}</table>
+<h2>Hazards flagged</h2><ul><li>Bridge collapse</li><li>Flooded roads</li><li>Blocked road</li></ul>
+<h2>Recommended actions</h2><ul>${actions.map(a => `<li>${a}</li>`).join('')}</ul>
+<p class="note">This report was produced by a simulated demo on a synthetic scenario from the CoastSight website (FAU Vertically Integrated Projects). It is illustrative and not based on a real incident. Print this page to save it as a PDF.</p>
+</body></html>`;
+      blob = new Blob([html], {type:'text/html'}); name = 'coastsight-incident-report.html';
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
 
   // Tabs
   const tabs = [...document.querySelectorAll('[role="tab"]')];
