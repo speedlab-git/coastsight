@@ -136,6 +136,34 @@
   .fadein{ animation:fadein .35s ease; }
   @keyframes blink{ 50%{ opacity:0; } }
 
+  /* ---------- NAIRR award ---------- */
+  .award-flag{ display:inline-flex; align-items:center; gap:10px; margin-bottom:22px; text-decoration:none; color:#fff; font:600 14px/1.2 var(--sans);
+    background:linear-gradient(90deg, rgba(123,97,255,.35), rgba(11,192,207,.25)); border:1px solid rgba(255,255,255,.22); border-radius:999px; padding:7px 14px 7px 8px; transition:background .2s; }
+  .award-flag:hover{ background:linear-gradient(90deg, rgba(123,97,255,.55), rgba(11,192,207,.4)); }
+  .award-flag .new{ background:var(--amber); color:var(--deep); font-weight:800; font-size:12px; padding:4px 9px; border-radius:999px; }
+  .award{ position:relative; border-radius:24px; padding:3px; background:linear-gradient(120deg, #7B61FF, #0BC0CF 45%, #2FB67C 70%, #F2A541); }
+  .award-in{ border-radius:21px; background:
+      radial-gradient(500px 260px at 100% 0%, rgba(123,97,255,.14), transparent 60%),
+      radial-gradient(500px 260px at 0% 100%, rgba(11,192,207,.16), transparent 60%), #fff;
+    padding:34px 36px; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:34px; align-items:center; }
+  @media (max-width:880px){ .award-in{ grid-template-columns:1fr; padding:26px 22px; gap:24px; } }
+  .award-logo{ display:inline-flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:12px 16px; box-shadow:0 6px 18px rgba(10,47,82,.08); }
+  .award-logo img{ height:30px; width:auto; }
+  .award-logo span{ font:700 12.5px/1.2 var(--sans); color:#5B43D6; border-left:1px solid var(--border); padding-left:12px; }
+  .award h2{ margin:18px 0 12px; font-size:clamp(24px,2.8vw,32px); letter-spacing:-.025em; line-height:1.12; color:var(--navy); }
+  .award p{ margin:0 0 12px; font-size:16px; line-height:1.65; color:var(--text); max-width:62ch; }
+  .award .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+  .btn-award{ background:linear-gradient(120deg, #5B43D6, #007480); color:#fff; }
+  .btn-award:hover{ transform:translateY(-1px); box-shadow:0 10px 22px rgba(91,67,214,.3); }
+  .gpu{ border-radius:20px; padding:26px; color:#fff; background:linear-gradient(150deg, var(--deep), #2A2F86 60%, #007480); position:relative; overflow:hidden; }
+  .gpu::after{ content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 22px), repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 22px); pointer-events:none; }
+  .gpu .num{ font:800 clamp(52px,6vw,72px)/1 var(--display); letter-spacing:-.04em; background:linear-gradient(90deg, #fff, #9FF3F9 50%, #F2C27A); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .gpu .unit{ font:700 18px/1.2 var(--display); margin-top:6px; }
+  .gpu .where{ font-size:14px; color:rgba(255,255,255,.78); margin-top:14px; line-height:1.5; }
+  .gpu .meter{ margin-top:16px; display:grid; grid-template-columns:repeat(20,1fr); gap:3px; }
+  .gpu .meter i{ height:14px; border-radius:3px; background:rgba(255,255,255,.12); transition:background .3s; }
+  .gpu .meter i.on{ background:linear-gradient(180deg, #0BC0CF, #2FB67C); }
+
   /* ---------- Pipeline ---------- */
   .pipeline-head{ max-width:620px; margin-bottom:28px; }
   .pipeline-head h2{ font-size:clamp(26px,3vw,34px); letter-spacing:-.025em; margin:0 0 10px; line-height:1.1; }
@@ -228,6 +256,7 @@
   <main>
     <section class="hero">
       <div class="container">
+        <a class="award-flag" href="#nairr"><span class="new">New</span>NAIRR Pilot award: 2,000 GPU hours on SDSC Expanse</a>
         <h1 class="wordmark">CoastSight<span class="vh">: Generative and Vision-Language AI for Disaster Intelligence</span></h1>
         <div class="hero-top">
           <p class="sub" aria-hidden="true">Generative and vision-language AI for disaster intelligence</p>
@@ -279,6 +308,28 @@
             <div class="stage" id="stage" aria-live="polite"></div>
             <p class="fine">A simulated walkthrough of the workflow CoastSight is building toward: numbers and text are illustrative. Figure: <a href="https://www.fau.edu/vip/projects/coastsight-coastal-ai-disaster-intelligence-/" target="_blank" rel="noopener">FAU VIP Program</a>.</p>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="nairr" style="scroll-margin-top:70px;">
+      <div class="award">
+        <div class="award-in">
+          <div>
+            <div class="award-logo"><img src="assets/nairr-pilot-wordmark.png" alt="NAIRR Pilot" width="474" height="70" /><span>Start-Up allocation</span></div>
+            <h2>CoastSight received an NSF-led NAIRR Pilot Start-Up allocation</h2>
+            <p>Through the National Artificial Intelligence Research Resource (NAIRR) Pilot, CoastSight has been allocated 2,000 GPU hours on the San Diego Supercomputer Center (SDSC) Expanse AI resource, a national high-performance computing platform.</p>
+            <p>VIP students on the team will get hands-on experience with advanced multimodal AI models and national-scale GPU computing.</p>
+            <div class="actions">
+              <a class="btn btn-award" href="https://submit-nairr.xras.org/current-projects?_requestNumber=NAIRR260570" target="_blank" rel="noopener">View the award (NAIRR260570)</a>
+            </div>
+          </div>
+          <div class="gpu" aria-label="2,000 GPU hours on SDSC Expanse">
+            <div class="num" id="gpuNum">2,000</div>
+            <div class="unit">GPU hours</div>
+            <div class="meter" id="gpuMeter" aria-hidden="true"></div>
+            <div class="where">San Diego Supercomputer Center<br />Expanse AI resource</div>
+          </div>
         </div>
       </div>
     </section>
@@ -572,6 +623,28 @@ td:first-child{font-family:ui-monospace,Menlo,monospace;color:#007480;width:70px
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
+
+  // NAIRR GPU counter
+  (function(){
+    const num = document.getElementById('gpuNum'), meter = document.getElementById('gpuMeter');
+    meter.innerHTML = '<i></i>'.repeat(20);
+    const cells = [...meter.children];
+    const fill = () => {
+      if (reduce){ cells.forEach(c => c.classList.add('on')); return; }
+      const t0 = performance.now(), dur = 1400;
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        num.textContent = Math.round(2000 * e).toLocaleString('en-US');
+        cells.forEach((c,i) => c.classList.toggle('on', i < Math.round(e * 20)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    if ('IntersectionObserver' in window){
+      const io = new IntersectionObserver(es => { if (es[0].isIntersecting){ fill(); io.disconnect(); } }, { threshold:.4 });
+      io.observe(meter);
+    } else fill();
+  })();
 
   // Tabs
   const tabs = [...document.querySelectorAll('[role="tab"]')];
