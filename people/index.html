@@ -396,6 +396,14 @@
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') open(idx + 1); if (e.key === 'ArrowLeft') open(idx - 1); });
 
+  if (location.hash.startsWith('#p-')){
+    const i = PEOPLE.findIndex(p => slug(p.name) === location.hash.slice(3));
+    if (i > -1){
+      const card = document.querySelector(`.card[data-p="${location.hash.slice(3)}"], .fcard[data-p="${location.hash.slice(3)}"]`);
+      if (card){ card.scrollIntoView({ block:'center' }); card.classList.add('flash'); }
+      setTimeout(() => open(i), 500);
+    }
+  }
   if (!reduce) document.querySelectorAll('[data-count]').forEach(el => {
     const n = +el.dataset.count, t0 = performance.now();
     const step = now => { const p = Math.min(1, (now - t0) / 900); el.textContent = Math.round(n * (1 - Math.pow(1-p, 3))); if (p < 1) requestAnimationFrame(step); };
