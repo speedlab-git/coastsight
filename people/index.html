@@ -55,6 +55,7 @@
   .fbtn .n{ color:var(--muted); font-weight:600; }
   .fbtn[aria-pressed="true"]{ background:var(--navy); color:#fff; border-color:var(--navy); }
   .fbtn[aria-pressed="true"] .n{ color:rgba(255,255,255,.7); }
+  .filter-note:empty{ display:none; }
   .filter-note{ margin:14px 0 0; font-size:13.5px; color:var(--muted); }
 
   /* ---------- Roster ---------- */
@@ -175,7 +176,7 @@
           <button class="fbtn" data-f="fs" aria-pressed="false"><span class="dot" style="background:#0A2F52;"></span>Freshmen &amp; sophomores <span class="n">7</span></button>
           <button class="fbtn" data-f="pm" aria-pressed="false"><span class="dot" style="background:#4FB3A9;"></span>Peer mentor <span class="n">1</span></button>
         </div>
-        <p class="filter-note" id="fnote" aria-live="polite">Underclass slots are reserved so the team carries over from semester to semester.</p>
+        <p class="filter-note" id="fnote" aria-live="polite"></p>
       </div>
 
       <div class="roster" id="roster">
@@ -245,7 +246,7 @@
 <script>
 (function(){
   const notes = {
-    all: "Underclass slots are reserved so the team carries over from semester to semester.",
+    all: "",
     gr: "Showing 3 graduate researchers.",
     sr: "Showing 1 senior.",
     jr: "Showing 2 juniors. Names will be added as they're confirmed.",
