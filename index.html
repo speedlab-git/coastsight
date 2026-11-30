@@ -137,24 +137,13 @@
   @keyframes blink{ 50%{ opacity:0; } }
 
   /* ---------- FAU VIP funding ---------- */
-  .vip{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); border-radius:24px; overflow:hidden; box-shadow:0 18px 44px rgba(0,51,102,.14); border:1px solid #D3DEEA; }
-  @media (max-width:880px){ .vip{ grid-template-columns:1fr; } }
-  .vip-logo{ background:#fff; display:grid; place-items:center; padding:36px 32px; position:relative; }
-  .vip-logo::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:8px; background:linear-gradient(180deg, #003F87, #C8102E); }
-  @media (max-width:880px){ .vip-logo::before{ width:auto; right:0; bottom:auto; height:6px; background:linear-gradient(90deg, #003F87, #C8102E); } }
-  .vip-logo img{ width:100%; max-width:420px; height:auto; }
-  .vip-body{ position:relative; color:#fff; padding:34px 36px; overflow:hidden;
-    background:radial-gradient(420px 260px at 100% 100%, rgba(200,16,46,.55), transparent 65%), linear-gradient(140deg, #002B5C, #003F87 55%, #0A4FA3); }
-  @media (max-width:880px){ .vip-body{ padding:28px 22px; } }
-  .vip-body .rungs{ position:absolute; right:26px; top:-10px; bottom:-10px; width:46px; opacity:.16; pointer-events:none;
-    background:linear-gradient(#fff,#fff) left/5px 100% no-repeat, linear-gradient(#fff,#fff) right/5px 100% no-repeat, repeating-linear-gradient(180deg, transparent 0 26px, #fff 26px 31px); transform:rotate(12deg); }
-  .vip-body .tag{ display:inline-block; font:700 13px/1 var(--sans); background:#C8102E; padding:7px 12px; border-radius:999px; }
-  .vip-body h2{ margin:16px 0 10px; font-size:clamp(24px,2.8vw,32px); letter-spacing:-.025em; line-height:1.12; max-width:20ch; }
-  .vip-body p{ margin:0 0 16px; font-size:16px; line-height:1.65; color:rgba(255,255,255,.86); max-width:56ch; position:relative; }
-  .vip-points{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; padding:0; list-style:none; position:relative; }
-  .vip-points li{ font:600 13.5px/1 var(--sans); background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); padding:8px 12px; border-radius:999px; }
-  .btn-vip{ background:#fff; color:#003F87; position:relative; }
-  .btn-vip:hover{ transform:translateY(-1px); box-shadow:0 10px 22px rgba(0,0,0,.25); }
+  .vip{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; background:#fff; border:1px solid #D3DEEA; border-radius:18px; padding:16px 22px; position:relative; overflow:hidden; }
+  .vip::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:linear-gradient(180deg, #003F87, #C8102E); }
+  .vip img{ height:52px; width:auto; }
+  .vip p{ margin:0; flex:1 1 280px; font-size:14.5px; line-height:1.55; color:var(--text); }
+  .vip p b{ color:#003F87; }
+  .vip a{ font:700 13.5px/1 var(--sans); color:#fff; background:#003F87; text-decoration:none; padding:10px 14px; border-radius:999px; white-space:nowrap; }
+  .vip a:hover{ background:#C8102E; }
 
   /* ---------- NAIRR award ---------- */
   .award-flag{ display:inline-flex; align-items:center; gap:10px; margin-bottom:22px; text-decoration:none; color:#fff; font:600 14px/1.2 var(--sans);
@@ -332,21 +321,7 @@
       </div>
     </section>
 
-    <section class="section container" id="vip" style="scroll-margin-top:70px;">
-      <div class="vip">
-        <div class="vip-logo"><img src="assets/fau-vip-logo.png" alt="VIP at Florida Atlantic: Vertically Integrated Projects" /></div>
-        <div class="vip-body">
-          <span class="rungs" aria-hidden="true"></span>
-          <span class="tag">Funded by FAU VIP</span>
-          <h2>A Vertically Integrated Projects team at Florida Atlantic University</h2>
-          <p>CoastSight is funded by the FAU Vertically Integrated Projects (VIP) Program, which brings undergraduates and graduate students together with faculty on long-term, multidisciplinary research.</p>
-          <ul class="vip-points"><li>Multidisciplinary</li><li>Multi-semester</li><li>Faculty-mentored</li></ul>
-          <a class="btn btn-vip" href="https://www.fau.edu/vip/projects/coastsight-coastal-ai-disaster-intelligence-/" target="_blank" rel="noopener">See CoastSight on the FAU VIP site</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section container" id="nairr" style="scroll-margin-top:70px;padding-top:8px;">
+    <section class="section container" id="nairr" style="scroll-margin-top:70px;">
       <div class="award">
         <div class="award-in">
           <div>
@@ -460,6 +435,13 @@
           <span class="glyph" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
           <div><h3>Action-plan dashboard</h3><p>Tasks, recruitment timeline, and budget for launching the VIP team.</p></div>
         </a>
+      </div>
+    </section>
+    <section class="container" id="vip" style="padding-bottom:8px;">
+      <div class="vip">
+        <img src="assets/fau-vip-logo.png" alt="VIP at Florida Atlantic: Vertically Integrated Projects" width="900" height="246" />
+        <p>CoastSight is <b>funded by the FAU Vertically Integrated Projects (VIP) Program</b>, which brings undergraduates and graduate students together with faculty on long-term, multidisciplinary research.</p>
+        <a href="https://www.fau.edu/programs/ouri/vip/" target="_blank" rel="noopener">Visit FAU VIP</a>
       </div>
     </section>
   </main>
