@@ -8,91 +8,134 @@
 <link rel="icon" href="../assets/logo-small.png" />
 <link rel="stylesheet" href="../assets/style.css" />
 <style>
-  .pagehero{ padding-top:52px; padding-bottom:6px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:32px; align-items:end; }
-  @media (max-width:820px){ .pagehero{ grid-template-columns:1fr; gap:22px; } }
-  .pagehero h1{ font-size:clamp(38px,5.4vw,64px); letter-spacing:-.04em; line-height:.98; margin:0 0 16px; font-weight:800; }
-  .pagehero p.lead{ color:var(--muted); font-size:17px; margin:0; max-width:52ch; line-height:1.6; }
-  .tally{ display:flex; gap:26px; }
-  .tally div{ font-size:13.5px; color:var(--muted); line-height:1.3; }
-  .tally b{ display:block; font:800 34px/1 var(--display); color:var(--navy); letter-spacing:-.03em; margin-bottom:4px; }
+  :root{
+    --g-fac:#0A4FA3; --g-gr:#7B61FF; --g-sr:#FF6B6B; --g-jr:#F2A541; --g-fs:#0BC0CF; --g-pm:#2FB67C;
+  }
 
-  .section-head h2{ font-size:clamp(24px,2.6vw,30px); }
+  /* ---------- Hero ---------- */
+  .phero{
+    color:#fff; overflow:hidden; position:relative; padding:56px 0 70px;
+    background:
+      radial-gradient(520px 320px at 88% 20%, rgba(123,97,255,.45), transparent 60%),
+      radial-gradient(520px 320px at 60% 110%, rgba(11,192,207,.35), transparent 60%),
+      radial-gradient(420px 260px at 0% 0%, rgba(255,107,107,.25), transparent 60%),
+      var(--deep);
+  }
+  .phero .container{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:30px; align-items:center; }
+  @media (max-width:900px){ .phero .container{ grid-template-columns:1fr; } }
+  .phero h1{ margin:0 0 14px; font-size:clamp(40px,5.6vw,68px); letter-spacing:-.04em; line-height:.98; }
+  .phero p{ margin:0; color:rgba(255,255,255,.78); font-size:17px; line-height:1.6; max-width:46ch; }
+  .tally{ display:flex; gap:12px; margin-top:26px; flex-wrap:wrap; }
+  .tally a{ text-decoration:none; color:#fff; border-radius:16px; padding:14px 16px; min-width:120px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); transition:transform .2s, background .2s; }
+  .tally a:hover{ transform:translateY(-3px); background:rgba(255,255,255,.12); }
+  .tally b{ display:block; font:800 36px/1 var(--display); letter-spacing:-.03em; margin-bottom:4px; }
+  .tally span{ font-size:13.5px; color:rgba(255,255,255,.75); }
+  @media (max-width:520px){ .tally{ gap:8px; } .tally a{ flex:1; min-width:0; padding:12px; } .tally b{ font-size:28px; } .tally span{ font-size:12px; } }
+  .tally a:nth-child(1) b{ color:#8FB8FF; } .tally a:nth-child(2) b{ color:#9FF3F9; } .tally a:nth-child(3) b{ color:#8EE3B8; }
+
+  .cluster{ position:relative; height:400px; }
+  @media (max-width:900px){ .cluster{ height:300px; } }
+  .face{ position:absolute; transform:translate(-50%,-50%); border:0; padding:0; background:none; cursor:pointer; border-radius:50%; }
+  .face img{ max-width:none; width:var(--s); height:var(--s); border-radius:50%; object-fit:cover; display:block; border:4px solid var(--ring); box-shadow:0 12px 30px rgba(0,0,0,.35); transition:transform .25s; }
+  .face:hover img, .face:focus-visible img{ transform:scale(1.1); }
+  .face .nm{ position:absolute; left:50%; top:calc(100% + 6px); transform:translateX(-50%); white-space:nowrap; font:700 12.5px/1 var(--sans); color:var(--deep); background:#fff; padding:6px 9px; border-radius:8px; opacity:0; pointer-events:none; transition:opacity .15s; z-index:3; }
+  .face:hover .nm, .face:focus-visible .nm{ opacity:1; }
+  .face{ animation:bob 6s ease-in-out infinite; animation-delay:var(--d); }
+  @keyframes bob{ 0%,100%{ translate:0 0; } 50%{ translate:0 -8px; } }
+  .cluster .glow{ position:absolute; left:50%; top:50%; width:260px; height:260px; transform:translate(-50%,-50%); border-radius:50%; border:1px dashed rgba(255,255,255,.18); }
+  .cluster .glow.two{ width:380px; height:380px; border-color:rgba(255,255,255,.1); }
+  @media (max-width:900px){ .cluster .glow{ width:200px; height:200px; } .cluster .glow.two{ width:290px; height:290px; } }
+
+  .section-head h2{ font-size:clamp(26px,3vw,34px); letter-spacing:-.025em; }
 
   /* ---------- Faculty ---------- */
   .faculty-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
   @media (max-width:900px){ .faculty-grid{ grid-template-columns:1fr; } }
-  .faculty-card{ background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:12px; transition:border-color .2s; }
-  .faculty-card:hover{ border-color:var(--teal); }
-  .faculty-top{ display:flex; gap:14px; align-items:flex-start; }
-  .avatar{ width:76px; height:76px; border-radius:16px; flex:0 0 auto; overflow:hidden; box-shadow:0 0 0 3px var(--bg), 0 0 0 4px var(--teal); }
-  .avatar img{ width:100%; height:100%; object-fit:cover; object-position:50% 25%; }
-  .faculty-name{ font-size:17px; font-weight:700; letter-spacing:-.01em; margin:0; }
-  .faculty-role{ font-size:13px; color:var(--teal); font-weight:600; margin:2px 0 0; }
-  .faculty-affil{ font-size:13px; color:var(--muted); margin:0; line-height:1.5; }
+  .fcard{ background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden; text-align:left; padding:0; font:inherit; color:var(--text); cursor:pointer; transition:transform .2s, box-shadow .2s; display:flex; flex-direction:column; }
+  .fcard:hover{ transform:translateY(-4px); box-shadow:0 18px 36px rgba(10,47,82,.14); }
+  .fband{ height:64px; background:var(--band); position:relative; }
+  .fband .lab{ position:absolute; right:12px; top:12px; font:700 12px/1 var(--sans); color:#fff; background:rgba(0,0,0,.22); padding:6px 9px; border-radius:999px; }
+  .fbody{ padding:0 20px 20px; display:flex; flex-direction:column; gap:10px; }
+  .fav{ position:relative; z-index:1; width:80px; height:80px; border-radius:18px; overflow:hidden; margin-top:-40px; border:4px solid #fff; box-shadow:0 8px 20px rgba(10,47,82,.18); }
+  .fav img{ width:100%; height:100%; object-fit:cover; object-position:50% 25%; }
+  .fname{ margin:0; font-size:18px; letter-spacing:-.01em; }
+  .frole{ margin:2px 0 0; font-size:13px; font-weight:600; color:var(--accent); }
+  .faffil{ margin:0; font-size:13.5px; color:var(--muted); line-height:1.5; }
   .chip-row{ display:flex; flex-wrap:wrap; gap:6px; }
-  .chip{ font-size:12px; font-weight:600; color:var(--navy); background:var(--navySoft); padding:5px 10px; border-radius:999px; }
+  .chip{ font-size:12px; font-weight:600; padding:5px 10px; border-radius:999px; background:color-mix(in srgb, var(--accent) 12%, #fff); color:color-mix(in srgb, var(--accent) 75%, #132435); }
 
-  /* ---------- Student filter ---------- */
-  .filter{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:22px; }
-  .segbar{ display:flex; height:46px; border-radius:12px; overflow:hidden; gap:3px; }
-  .seg{
-    display:flex; align-items:center; justify-content:center; gap:6px; color:#fff; border:0; cursor:pointer;
-    font:700 13px/1 var(--sans); padding:0 6px; min-width:44px; transition:filter .2s, opacity .2s, transform .2s;
-    white-space:nowrap; overflow:hidden;
-  }
-  .seg:hover{ filter:brightness(1.12); }
-  .seg .lbl{ font-weight:600; opacity:.85; }
+  /* ---------- Filter ---------- */
+  .filter{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:20px; }
+  .segbar{ display:flex; height:54px; border-radius:14px; overflow:hidden; gap:4px; }
+  .seg{ display:flex; align-items:center; justify-content:center; gap:7px; color:#fff; border:0; cursor:pointer; font:700 14px/1 var(--sans); min-width:46px; padding:0 8px; white-space:nowrap; overflow:hidden; transition:opacity .25s, filter .2s; background:var(--gc); }
+  .seg:hover{ filter:brightness(1.08); }
+  .seg b{ font:800 20px/1 var(--display); }
+  .seg .lbl{ font-weight:600; opacity:.95; }
   @media (max-width:700px){ .seg .lbl{ display:none; } }
-  .segbar.filtered .seg:not([aria-pressed="true"]){ opacity:.28; }
-  .seg[aria-pressed="true"]{ box-shadow:inset 0 -4px 0 rgba(255,255,255,.7); }
-  .filter-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:16px; }
-  .fbtn{
-    font:600 13.5px/1 var(--sans); color:var(--text); background:var(--bg); border:1px solid var(--border);
-    padding:9px 13px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
-  }
-  .fbtn:hover{ border-color:var(--teal); }
-  .fbtn .dot{ width:9px; height:9px; border-radius:3px; }
-  .fbtn .n{ color:var(--muted); font-weight:600; }
-  .fbtn[aria-pressed="true"]{ background:var(--navy); color:#fff; border-color:var(--navy); }
-  .fbtn[aria-pressed="true"] .n{ color:rgba(255,255,255,.7); }
+  .segbar.filtered .seg:not([aria-pressed="true"]){ opacity:.25; }
+  .filter-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .fbtn{ font:600 13.5px/1 var(--sans); color:var(--text); background:#fff; border:2px solid color-mix(in srgb, var(--gc) 35%, #fff); padding:9px 13px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:background .2s, color .2s, border-color .2s; }
+  .fbtn i{ width:10px; height:10px; border-radius:50%; background:var(--gc); }
+  .fbtn .n{ color:var(--muted); }
+  .fbtn:hover{ border-color:var(--gc); }
+  .fbtn[aria-pressed="true"]{ background:var(--gc); border-color:var(--gc); color:#fff; }
+  .fbtn[aria-pressed="true"] i{ background:#fff; }
+  .fbtn[aria-pressed="true"] .n{ color:rgba(255,255,255,.85); }
+  .filter-note{ margin:12px 0 0; font-size:13.5px; color:var(--muted); }
   .filter-note:empty{ display:none; }
-  .filter-note{ margin:14px 0 0; font-size:13.5px; color:var(--muted); }
 
   /* ---------- Roster ---------- */
-  .roster{ margin-top:26px; display:flex; flex-direction:column; gap:30px; }
-  .roster-group[hidden]{ display:none; }
-  .roster-group.reveal .roster-card{ animation:pop .35s ease backwards; }
-  .roster-group.reveal .roster-card:nth-child(2){ animation-delay:.04s; }
-  .roster-group.reveal .roster-card:nth-child(3){ animation-delay:.08s; }
-  .roster-group.reveal .roster-card:nth-child(4){ animation-delay:.12s; }
-  .roster-group.reveal .roster-card:nth-child(n+5){ animation-delay:.16s; }
-  @keyframes pop{ from{ opacity:0; transform:translateY(8px) scale(.98); } to{ opacity:1; transform:none; } }
-  .roster-group-head{ display:flex; align-items:baseline; gap:10px; margin-bottom:14px; }
-  .roster-group-head .dot{ width:12px; height:12px; border-radius:4px; align-self:center; }
-  .roster-group-head h3{ margin:0; font-size:20px; letter-spacing:-.01em; }
-  .roster-group-head .n{ font-size:14px; color:var(--muted); }
-  .roster-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(168px, 1fr)); gap:16px; }
-  @media (max-width:520px){ .roster-grid{ grid-template-columns:repeat(2, 1fr); gap:12px; } }
-  .roster-card{ background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; }
-  .roster-card .ph{ aspect-ratio:1/1; overflow:hidden; background:var(--surface2); }
-  .roster-photo{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .45s ease; }
-  .roster-card:hover .roster-photo{ transform:scale(1.05); }
-  .roster-card .cap{ padding:11px 12px 13px; }
-  .roster-card .nm{ font-size:15px; font-weight:700; color:var(--text); line-height:1.25; }
-  .roster-card .lv{ font-size:12.5px; color:var(--muted); margin-top:3px; }
-  .roster-card.tbd .nm{ color:var(--muted); font-weight:600; }
-  .roster-card.tbd .roster-photo{ opacity:.45; }
-  .roster-card.tbd{ border-style:dashed; }
-  .fbtn[aria-pressed="true"] .dot{ box-shadow:0 0 0 2px #fff; }
+  .roster{ margin-top:26px; display:flex; flex-direction:column; gap:34px; }
+  .group[hidden]{ display:none; }
+  .ghead{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .ghead .pill{ font:800 15px/1 var(--display); color:#fff; background:var(--gc); padding:8px 14px; border-radius:999px; }
+  .ghead .n{ font-size:14px; color:var(--muted); }
+  .ghead::after{ content:""; flex:1; height:2px; border-radius:2px; background:linear-gradient(90deg, color-mix(in srgb, var(--gc) 40%, transparent), transparent); }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(170px,1fr)); gap:16px; }
+  @media (max-width:520px){ .grid{ grid-template-columns:repeat(2,1fr); gap:12px; } }
+  .card{ position:relative; background:var(--surface); border:1px solid var(--border); border-radius:18px; overflow:hidden; padding:0; text-align:left; font:inherit; color:var(--text); cursor:pointer; transition:transform .25s, box-shadow .25s; }
+  .card:hover{ transform:translateY(-5px) rotate(-.6deg); box-shadow:0 18px 34px color-mix(in srgb, var(--gc) 30%, transparent); }
+  .card .ph{ aspect-ratio:1/1; overflow:hidden; position:relative; background:color-mix(in srgb, var(--gc) 18%, #fff); }
+  .card .ph img{ width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+  .card:hover .ph img{ transform:scale(1.07); }
+  .card .ph::after{ content:""; position:absolute; inset:auto 0 0 0; height:40%; background:linear-gradient(transparent, color-mix(in srgb, var(--gc) 55%, transparent)); opacity:0; transition:opacity .3s; }
+  .card:hover .ph::after{ opacity:1; }
+  .card .cap{ padding:11px 12px 13px; border-top:4px solid var(--gc); }
+  .card .nm{ font-size:15px; font-weight:700; line-height:1.25; }
+  .card .lv{ font-size:12.5px; color:var(--muted); margin-top:3px; }
+  .card.tbd{ cursor:default; border-style:dashed; border-color:color-mix(in srgb, var(--gc) 45%, #fff); }
+  .card.tbd:hover{ transform:none; box-shadow:none; }
+  .card.tbd .ph{ display:grid; place-items:center; background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--gc) 10%, #fff) 0 12px, color-mix(in srgb, var(--gc) 16%, #fff) 12px 24px); }
+  .card.tbd .ph svg{ width:42%; height:42%; color:color-mix(in srgb, var(--gc) 60%, #fff); }
+  .card.tbd .nm{ color:var(--muted); font-weight:600; }
+  .card.flash, .fcard.flash{ animation:flash 1.4s ease; }
+  @keyframes flash{ 0%,100%{ box-shadow:none; } 30%{ box-shadow:0 0 0 5px var(--gc, var(--accent)); } }
+  .group.reveal .card{ animation:pop .4s ease backwards; }
+  .group.reveal .card:nth-child(2){ animation-delay:.05s; } .group.reveal .card:nth-child(3){ animation-delay:.1s; }
+  .group.reveal .card:nth-child(4){ animation-delay:.15s; } .group.reveal .card:nth-child(n+5){ animation-delay:.2s; }
+  @keyframes pop{ from{ opacity:0; transform:translateY(10px) scale(.96); } to{ opacity:1; transform:none; } }
 
-  .cta{
-    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
-    background:var(--deep); border-radius:20px; padding:28px 30px; color:#fff;
-  }
+  /* ---------- Profile dialog ---------- */
+  dialog.profile{ border:0; padding:0; border-radius:24px; width:min(92vw,440px); overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.4); }
+  dialog.profile::backdrop{ background:rgba(6,32,56,.75); backdrop-filter:blur(3px); }
+  .pr-top{ height:120px; position:relative; }
+  .pr-top::after{ content:""; position:absolute; inset:0; background:radial-gradient(240px 120px at 80% 0%, rgba(255,255,255,.35), transparent 60%); }
+  .pr-photo{ width:150px; height:150px; border-radius:50%; overflow:hidden; border:6px solid #fff; margin:-80px auto 0; position:relative; z-index:1; box-shadow:0 12px 28px rgba(0,0,0,.2); }
+  .pr-photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 25%; }
+  .pr-body{ padding:14px 26px 26px; text-align:center; }
+  .pr-body h3{ margin:0; font-size:24px; letter-spacing:-.02em; }
+  .pr-lv{ display:inline-block; margin-top:8px; font:700 13px/1 var(--sans); color:#fff; padding:7px 12px; border-radius:999px; }
+  .pr-body p{ margin:14px 0 0; color:var(--muted); font-size:14.5px; line-height:1.55; }
+  .pr-body .chip-row{ justify-content:center; margin-top:14px; }
+  .pr-nav{ display:flex; justify-content:space-between; gap:8px; margin-top:20px; }
+  .pr-nav button{ font:700 13.5px/1 var(--sans); border:1px solid var(--border); background:#fff; border-radius:999px; padding:10px 14px; cursor:pointer; }
+  .pr-nav button:hover{ border-color:var(--teal); }
+  .pr-close{ position:absolute; right:12px; top:12px; z-index:2; border:0; border-radius:999px; background:rgba(255,255,255,.9); font:700 13px/1 var(--sans); padding:8px 12px; cursor:pointer; }
+
+  .cta{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; background:linear-gradient(120deg, #5B43D6, var(--teal) 60%, #2FB67C); border-radius:22px; padding:28px 30px; color:#fff; }
   .cta h3{ margin:0 0 4px; font-size:21px; }
-  .cta p{ margin:0; color:rgba(255,255,255,.74); font-size:14.5px; }
+  .cta p{ margin:0; color:rgba(255,255,255,.88); font-size:14.5px; }
   .cta .btn{ background:#fff; color:var(--deep); }
-  .cta .btn:hover{ transform:translateY(-1px); }
 </style>
 </head>
 <body>
@@ -113,117 +156,39 @@
   </header>
 
   <main>
-    <div class="container pagehero">
-      <div>
-        <h1>The team building CoastSight</h1>
-        <p class="lead">Faculty from computer science, urban planning, and smart-city research, working with graduate and undergraduate researchers across every class level.</p>
-      </div>
-      <div class="tally">
-        <div><b>3</b>Faculty leads</div>
-        <div><b>13</b>Student researchers</div>
-        <div><b>1</b>Peer mentor</div>
-      </div>
-    </div>
-
-    <section class="section container" id="faculty">
-      <div class="section-head"><h2>Faculty leads</h2></div>
-      <div class="faculty-grid">
-        <article class="faculty-card">
-          <div class="faculty-top">
-            <div class="avatar"><img src="../assets/team/imteaj.jpg" alt="Dr. Ahmed Imteaj" /></div>
-            <div><h3 class="faculty-name">Dr. Ahmed Imteaj</h3><p class="faculty-role">Electrical Engineering and Computer Science</p></div>
+    <section class="phero">
+      <div class="container">
+        <div>
+          <h1>The team building CoastSight</h1>
+          <p>Faculty from computer science, urban planning, and smart-city research, working with graduate and undergraduate researchers across every class level.</p>
+          <div class="tally">
+            <a href="#faculty"><b data-count="3">3</b><span>Faculty leads</span></a>
+            <a href="#students"><b data-count="13">13</b><span>Student researchers</span></a>
+            <a href="#students" data-jump="pm"><b data-count="1">1</b><span>Peer mentor</span></a>
           </div>
-          <p class="faculty-affil">Director, SPEED Lab (Secure Prediction, Edge AI &amp; Multimodal LLM Lab). Faculty Fellow, FAU I&#8209;SMART.</p>
-          <div class="chip-row"><span class="chip">Artificial Intelligence</span><span class="chip">Edge AI</span><span class="chip">Multimodal LLMs</span><span class="chip">Generative AI</span></div>
-        </article>
-        <article class="faculty-card">
-          <div class="faculty-top">
-            <div class="avatar"><img src="../assets/team/wakefield.jpg" alt="Dr. Stephanie Wakefield" /></div>
-            <div><h3 class="faculty-name">Dr. Stephanie Wakefield</h3><p class="faculty-role">Urban and Regional Planning</p></div>
-          </div>
-          <p class="faculty-affil">Director, Visual Planning Technology (VPT) Lab.</p>
-          <div class="chip-row"><span class="chip">Planning Technologies</span><span class="chip">Spatial Analytics</span><span class="chip">Coastal Resilience</span></div>
-        </article>
-        <article class="faculty-card">
-          <div class="faculty-top">
-            <div class="avatar"><img src="../assets/team/hallstrom.jpg" alt="Dr. Jason Hallstrom" /></div>
-            <div><h3 class="faculty-name">Dr. Jason Hallstrom</h3><p class="faculty-role">Electrical Engineering and Computer Science</p></div>
-          </div>
-          <p class="faculty-affil">Executive Director, I&#8209;SMART (Institute for Smarter Cities, Spaces, and Health).</p>
-          <div class="chip-row"><span class="chip">Smart Cities</span><span class="chip">Infrastructure Resilience</span><span class="chip">Disaster Monitoring</span><span class="chip">Edge AI</span></div>
-        </article>
+        </div>
+        <div class="cluster" id="cluster" aria-label="Team members: select a face to see their profile">
+          <span class="glow" aria-hidden="true"></span><span class="glow two" aria-hidden="true"></span>
+        </div>
       </div>
     </section>
 
-    <section class="section container" id="students" style="padding-top:8px;">
+    <section class="section container" id="faculty" style="scroll-margin-top:70px;">
+      <div class="section-head"><h2>Faculty leads</h2></div>
+      <div class="faculty-grid" id="facGrid"></div>
+    </section>
+
+    <section class="section container" id="students" style="padding-top:8px;scroll-margin-top:70px;">
       <div class="section-head">
         <h2>Student research team</h2>
-        <p>13 students across four class levels. Pick a level to see who's in it.</p>
+        <p>13 students across four class levels, plus a peer mentor. Pick a level, or select anyone to see their profile.</p>
       </div>
-
       <div class="filter">
-        <div class="segbar" id="segbar">
-          <button class="seg" data-f="gr" style="width:23%;background:#007480;" aria-pressed="false" aria-label="Graduate: 3 students">3 <span class="lbl">Graduate</span></button>
-          <button class="seg" data-f="sr" style="width:8%;background:#1E8FA6;" aria-pressed="false" aria-label="Seniors: 1 student">1</button>
-          <button class="seg" data-f="jr" style="width:15%;background:#0E3E6B;" aria-pressed="false" aria-label="Juniors: 2 students">2 <span class="lbl">Juniors</span></button>
-          <button class="seg" data-f="fs" style="width:54%;background:#0A2F52;" aria-pressed="false" aria-label="Freshmen and sophomores: 7 students">7 <span class="lbl">Freshmen &amp; sophomores</span></button>
-        </div>
-        <div class="filter-row" id="filters">
-          <button class="fbtn" data-f="all" aria-pressed="true">Everyone <span class="n">14</span></button>
-          <button class="fbtn" data-f="gr" aria-pressed="false"><span class="dot" style="background:#007480;"></span>Graduate <span class="n">3</span></button>
-          <button class="fbtn" data-f="sr" aria-pressed="false"><span class="dot" style="background:#1E8FA6;"></span>Seniors <span class="n">1</span></button>
-          <button class="fbtn" data-f="jr" aria-pressed="false"><span class="dot" style="background:#0E3E6B;"></span>Juniors <span class="n">2</span></button>
-          <button class="fbtn" data-f="fs" aria-pressed="false"><span class="dot" style="background:#0A2F52;"></span>Freshmen &amp; sophomores <span class="n">7</span></button>
-          <button class="fbtn" data-f="pm" aria-pressed="false"><span class="dot" style="background:#4FB3A9;"></span>Peer mentor <span class="n">1</span></button>
-        </div>
+        <div class="segbar" id="segbar"></div>
+        <div class="filter-row" id="filters"></div>
         <p class="filter-note" id="fnote" aria-live="polite"></p>
       </div>
-
-      <div class="roster" id="roster">
-        <div class="roster-group" data-g="gr">
-          <div class="roster-group-head"><span class="dot" style="background:#007480;"></span><h3>Graduate</h3><span class="n">3</span></div>
-          <div class="roster-grid">
-            <div class="roster-card"><div class="ph"><img class="roster-photo" src="../assets/team/zarif-hossain.jpg" alt="Md Zarif Hossain" loading="lazy" /></div><div class="cap"><div class="nm">Md Zarif Hossain</div><div class="lv">Graduate researcher</div></div></div>
-            <div class="roster-card"><div class="ph"><img class="roster-photo" src="../assets/team/muftiqur-rahman.jpg" alt="Muftiqur Rahman" loading="lazy" /></div><div class="cap"><div class="nm">Muftiqur Rahman</div><div class="lv">Graduate researcher</div></div></div>
-            <div class="roster-card"><div class="ph"><img class="roster-photo" src="../assets/team/awal-ahmed-fime.jpg" alt="Awal Ahmed Fime" loading="lazy" /></div><div class="cap"><div class="nm">Awal Ahmed Fime</div><div class="lv">Graduate researcher</div></div></div>
-          </div>
-        </div>
-
-        <div class="roster-group" data-g="sr">
-          <div class="roster-group-head"><span class="dot" style="background:#1E8FA6;"></span><h3>Seniors</h3><span class="n">1</span></div>
-          <div class="roster-grid">
-            <div class="roster-card"><div class="ph"><img class="roster-photo" src="../assets/team/alexandra-sanzare.jpg" alt="Alexandra Sanzare" loading="lazy" /></div><div class="cap"><div class="nm">Alexandra Sanzare</div><div class="lv">Senior</div></div></div>
-          </div>
-        </div>
-
-        <div class="roster-group" data-g="jr">
-          <div class="roster-group-head"><span class="dot" style="background:#0E3E6B;"></span><h3>Juniors</h3><span class="n">2</span></div>
-          <div class="roster-grid">
-            <div class="roster-card tbd"><div class="ph"><img class="roster-photo" src="../assets/team/student-jr-1.jpg" alt="Junior researcher, name coming soon" loading="lazy" /></div><div class="cap"><div class="nm">Name coming soon</div><div class="lv">Junior</div></div></div>
-            <div class="roster-card tbd"><div class="ph"><img class="roster-photo" src="../assets/team/student-jr-2.jpg" alt="Junior researcher, name coming soon" loading="lazy" /></div><div class="cap"><div class="nm">Name coming soon</div><div class="lv">Junior</div></div></div>
-          </div>
-        </div>
-
-        <div class="roster-group" data-g="fs">
-          <div class="roster-group-head"><span class="dot" style="background:#0A2F52;"></span><h3>Freshmen &amp; sophomores</h3><span class="n">7</span></div>
-          <div class="roster-grid">
-            <div class="roster-card"><div class="ph"><img class="roster-photo" src="../assets/team/daniel-marsh.jpg" alt="Daniel Marsh" loading="lazy" /></div><div class="cap"><div class="nm">Daniel Marsh</div><div class="lv">Sophomore</div></div></div>
-            <div class="roster-card"><div class="ph"><img class="roster-photo" src="../assets/team/evelyn-ly.jpg" alt="Evelyn Ly" loading="lazy" /></div><div class="cap"><div class="nm">Evelyn Ly</div><div class="lv">Freshman</div></div></div>
-            <div class="roster-card"><div class="ph"><img class="roster-photo" src="../assets/team/diego-astudillo.jpg" alt="Diego Astudillo" loading="lazy" /></div><div class="cap"><div class="nm">Diego Astudillo</div><div class="lv">Freshman</div></div></div>
-            <div class="roster-card tbd"><div class="ph"><img class="roster-photo" src="../assets/team/student-fs-4.jpg" alt="Freshman or sophomore researcher, name coming soon" loading="lazy" /></div><div class="cap"><div class="nm">Name coming soon</div><div class="lv">Freshman / sophomore</div></div></div>
-            <div class="roster-card tbd"><div class="ph"><img class="roster-photo" src="../assets/team/student-fs-5.jpg" alt="Freshman or sophomore researcher, name coming soon" loading="lazy" /></div><div class="cap"><div class="nm">Name coming soon</div><div class="lv">Freshman / sophomore</div></div></div>
-            <div class="roster-card tbd"><div class="ph"><img class="roster-photo" src="../assets/team/student-fs-6.jpg" alt="Freshman or sophomore researcher, name coming soon" loading="lazy" /></div><div class="cap"><div class="nm">Name coming soon</div><div class="lv">Freshman / sophomore</div></div></div>
-            <div class="roster-card tbd"><div class="ph"><img class="roster-photo" src="../assets/team/student-fs-7.jpg" alt="Freshman or sophomore researcher, name coming soon" loading="lazy" /></div><div class="cap"><div class="nm">Name coming soon</div><div class="lv">Freshman / sophomore</div></div></div>
-          </div>
-        </div>
-
-        <div class="roster-group" data-g="pm">
-          <div class="roster-group-head"><span class="dot" style="background:#4FB3A9;"></span><h3>Peer mentor</h3><span class="n">1</span></div>
-          <div class="roster-grid">
-            <div class="roster-card"><div class="ph"><img class="roster-photo" src="../assets/team/shelly-abramov.jpg" alt="Shelly Abramov" loading="lazy" /></div><div class="cap"><div class="nm">Shelly Abramov</div><div class="lv">Peer mentor</div></div></div>
-          </div>
-        </div>
-      </div>
+      <div class="roster" id="roster"></div>
     </section>
 
     <section class="section container" style="padding-top:8px;">
@@ -237,6 +202,19 @@
     </section>
   </main>
 
+  <dialog class="profile" id="profile" aria-labelledby="prName">
+    <button class="pr-close" id="prClose">Close</button>
+    <div class="pr-top"></div>
+    <div class="pr-photo"><img id="prImg" alt="" /></div>
+    <div class="pr-body">
+      <h3 id="prName"></h3>
+      <span class="pr-lv" id="prLv"></span>
+      <p id="prAffil"></p>
+      <div class="chip-row" id="prChips"></div>
+      <div class="pr-nav"><button id="prPrev">Previous</button><button id="prNext">Next</button></div>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <div class="container">
       <div>© 2026 CoastSight VIP Research Team · Florida Atlantic University</div>
@@ -245,32 +223,126 @@
 
 <script>
 (function(){
-  const notes = {
-    all: "",
-    gr: "Showing 3 graduate researchers.",
-    sr: "Showing 1 senior.",
-    jr: "Showing 2 juniors. Names will be added as they're confirmed.",
-    fs: "Showing 7 freshmen and sophomores. They join early and stay for several semesters.",
-    pm: "The peer mentor is the team's liaison, helping with onboarding and reminders."
-  };
-  const groups = document.querySelectorAll('.roster-group');
-  const segbar = document.getElementById('segbar');
-  const btns = document.querySelectorAll('[data-f]');
-  const note = document.getElementById('fnote');
+  const T = '../assets/team/';
+  const FAC = [
+    { name:'Dr. Ahmed Imteaj', img:'imteaj.jpg', role:'Electrical Engineering and Computer Science', lab:'SPEED Lab', band:'linear-gradient(120deg,#5B43D6,#0A4FA3)', accent:'#5B43D6',
+      affil:'Director, SPEED Lab (Secure Prediction, Edge AI & Multimodal LLM Lab). Faculty Fellow, FAU I‑SMART.', chips:['Artificial Intelligence','Edge AI','Multimodal LLMs','Generative AI'] },
+    { name:'Dr. Stephanie Wakefield', img:'wakefield.jpg', role:'Urban and Regional Planning', lab:'VPT Lab', band:'linear-gradient(120deg,#007480,#2FB67C)', accent:'#007480',
+      affil:'Director, Visual Planning Technology (VPT) Lab.', chips:['Planning Technologies','Spatial Analytics','Coastal Resilience'] },
+    { name:'Dr. Jason Hallstrom', img:'hallstrom.jpg', role:'Electrical Engineering and Computer Science', lab:'I‑SMART', band:'linear-gradient(120deg,#D9531E,#F2A541)', accent:'#C2410C',
+      affil:'Executive Director, I‑SMART (Institute for Smarter Cities, Spaces, and Health).', chips:['Smart Cities','Infrastructure Resilience','Disaster Monitoring','Edge AI'] }
+  ];
+  const GROUPS = [
+    { k:'gr', label:'Graduate', color:'var(--g-gr)', hex:'#7B61FF', note:'Showing 3 graduate researchers.', people:[
+      { name:'Md Zarif Hossain', img:'zarif-hossain.jpg', lv:'Graduate researcher' },
+      { name:'Muftiqur Rahman', img:'muftiqur-rahman.jpg', lv:'Graduate researcher' },
+      { name:'Awal Ahmed Fime', img:'awal-ahmed-fime.jpg', lv:'Graduate researcher' } ] },
+    { k:'sr', label:'Seniors', color:'var(--g-sr)', hex:'#FF6B6B', note:'Showing 1 senior.', people:[
+      { name:'Alexandra Sanzare', img:'alexandra-sanzare.jpg', lv:'Senior' } ] },
+    { k:'jr', label:'Juniors', color:'var(--g-jr)', hex:'#F2A541', note:"Showing 2 juniors. Names will be added as they're confirmed.", people:[
+      { tbd:true, lv:'Junior' }, { tbd:true, lv:'Junior' } ] },
+    { k:'fs', label:'Freshmen & sophomores', color:'var(--g-fs)', hex:'#0BC0CF', note:'Showing 7 freshmen and sophomores. They join early and stay for several semesters.', people:[
+      { name:'Daniel Marsh', img:'daniel-marsh.jpg', lv:'Sophomore' },
+      { name:'Evelyn Ly', img:'evelyn-ly.jpg', lv:'Freshman' },
+      { name:'Diego Astudillo', img:'diego-astudillo.jpg', lv:'Freshman' },
+      { tbd:true, lv:'Freshman / sophomore' }, { tbd:true, lv:'Freshman / sophomore' }, { tbd:true, lv:'Freshman / sophomore' }, { tbd:true, lv:'Freshman / sophomore' } ] },
+    { k:'pm', label:'Peer mentor', color:'var(--g-pm)', hex:'#2FB67C', note:"The peer mentor is the team's liaison, helping with onboarding and reminders.", people:[
+      { name:'Shelly Abramov', img:'shelly-abramov.jpg', lv:'Peer mentor' } ] }
+  ];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const slug = s => s.toLowerCase().replace(/[^a-z]+/g,'-');
+
+  const PEOPLE = [];
+  FAC.forEach(f => PEOPLE.push({ ...f, lv:'Faculty lead', pc:f.band, fac:true }));
+  GROUPS.forEach(g => g.people.forEach(p => { if (!p.tbd) PEOPLE.push({ ...p, pc:g.hex, g:g.k }); }));
+
+  document.getElementById('facGrid').innerHTML = FAC.map(f => `
+    <button class="fcard" data-p="${slug(f.name)}" style="--band:${f.band};--accent:${f.accent}">
+      <div class="fband"><span class="lab">${esc(f.lab)}</span></div>
+      <div class="fbody">
+        <div class="fav"><img src="${T}${f.img}" alt="" /></div>
+        <div><h3 class="fname">${esc(f.name)}</h3><p class="frole">${esc(f.role)}</p></div>
+        <p class="faffil">${esc(f.affil)}</p>
+        <div class="chip-row">${f.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+      </div>
+    </button>`).join('');
+
+  const studentCounts = { gr:3, sr:1, jr:2, fs:7 };
+  document.getElementById('segbar').innerHTML = GROUPS.filter(g => g.k !== 'pm').map(g =>
+    `<button class="seg" data-f="${g.k}" style="--gc:${g.color};width:${studentCounts[g.k]/13*100}%" aria-pressed="false" aria-label="${esc(g.label)}: ${studentCounts[g.k]}"><b>${studentCounts[g.k]}</b>${g.k==='sr' ? '' : `<span class="lbl">${esc(g.label)}</span>`}</button>`).join('');
+  document.getElementById('filters').innerHTML =
+    `<button class="fbtn" data-f="all" style="--gc:var(--navy)" aria-pressed="true">Everyone <span class="n">14</span></button>` +
+    GROUPS.map(g => `<button class="fbtn" data-f="${g.k}" style="--gc:${g.color}" aria-pressed="false"><i></i>${esc(g.label)} <span class="n">${g.people.length}</span></button>`).join('');
+
+  const silhouette = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z"/></svg>';
+  document.getElementById('roster').innerHTML = GROUPS.map(g => `
+    <div class="group" data-g="${g.k}" style="--gc:${g.color}">
+      <div class="ghead"><span class="pill">${esc(g.label)}</span><span class="n">${g.people.length}</span></div>
+      <div class="grid">${g.people.map(p => p.tbd
+        ? `<div class="card tbd"><div class="ph">${silhouette}</div><div class="cap"><div class="nm">Name coming soon</div><div class="lv">${esc(p.lv)}</div></div></div>`
+        : `<button class="card" data-p="${slug(p.name)}"><div class="ph"><img src="${T}${p.img}" alt="" loading="lazy" /></div><div class="cap"><div class="nm">${esc(p.name)}</div><div class="lv">${esc(p.lv)}</div></div></button>`).join('')}</div>
+    </div>`).join('');
+
+  const spots = [[50,48,118],[24,24,82],[78,22,82],[86,62,74],[18,70,74],[50,10,62],[62,86,66],[36,88,60],[8,44,56],[92,38,56],[72,44,58],[30,48,58]];
+  const ringOf = p => p.fac ? '#8FB8FF' : p.pc;
+  const cl = document.getElementById('cluster'), small = innerWidth < 900;
+  PEOPLE.slice(0, spots.length).forEach((p,i) => {
+    const [x,y,s] = spots[i];
+    const b = document.createElement('button'); b.className = 'face'; b.dataset.p = slug(p.name);
+    b.style.cssText = `left:${x}%;top:${y}%;--s:${small ? Math.round(s*.72) : s}px;--ring:${ringOf(p)};--d:${(i%5)*-1.1}s`;
+    b.innerHTML = `<img src="${T}${p.img}" alt="${esc(p.name)}" /><span class="nm">${esc(p.name)}</span>`;
+    cl.append(b);
+  });
+
+  const groups = document.querySelectorAll('.group'), segbar = document.getElementById('segbar'), note = document.getElementById('fnote');
   function apply(f){
-    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f ? 'true' : 'false'));
+    document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f ? 'true' : 'false'));
     segbar.classList.toggle('filtered', f !== 'all');
-    groups.forEach(g => {
-      const show = f === 'all' || g.dataset.g === f;
-      g.hidden = !show;
-      if (show){ g.classList.remove('reveal'); void g.offsetWidth; g.classList.add('reveal'); }
-    });
-    note.textContent = notes[f];
+    groups.forEach(g => { const show = f === 'all' || g.dataset.g === f; g.hidden = !show; if (show && !reduce){ g.classList.remove('reveal'); void g.offsetWidth; g.classList.add('reveal'); } });
+    const G = GROUPS.find(g => g.k === f); note.textContent = G ? G.note : '';
   }
-  btns.forEach(b => b.addEventListener('click', () => {
-    const f = b.dataset.f;
-    apply(b.getAttribute('aria-pressed') === 'true' && f !== 'all' ? 'all' : f);
+  document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.f; apply(b.getAttribute('aria-pressed') === 'true' && f !== 'all' ? 'all' : f);
   }));
+  document.querySelector('[data-jump="pm"]').addEventListener('click', () => apply('pm'));
+
+  const dlg = document.getElementById('profile'); let idx = 0;
+  function open(i){
+    idx = (i + PEOPLE.length) % PEOPLE.length; const p = PEOPLE[idx];
+    dlg.querySelector('.pr-top').style.background = p.pc;
+    document.getElementById('prImg').src = T + p.img; document.getElementById('prImg').alt = p.name;
+    document.getElementById('prName').textContent = p.name;
+    const lv = document.getElementById('prLv'); lv.textContent = p.fac ? p.lab : p.lv; lv.style.background = p.fac ? p.accent : p.pc;
+    document.getElementById('prAffil').textContent = p.fac ? p.affil : (p.g === 'pm' ? 'Peer mentor for the CoastSight VIP team.' : `${p.lv} on the CoastSight VIP research team.`);
+    document.getElementById('prChips').innerHTML = (p.chips || []).map(c => `<span class="chip" style="--accent:${p.accent}">${esc(c)}</span>`).join('');
+    if (!dlg.open) dlg.showModal();
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-p]'); if (!t) return;
+    const i = PEOPLE.findIndex(p => slug(p.name) === t.dataset.p); if (i < 0) return;
+    if (t.classList.contains('face')){
+      const card = document.querySelector(`.card[data-p="${t.dataset.p}"], .fcard[data-p="${t.dataset.p}"]`);
+      if (card){
+        const grp = card.closest('.group'); if (grp && grp.hidden) apply('all');
+        card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'center' });
+        card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+        setTimeout(() => open(i), reduce ? 0 : 650); return;
+      }
+    }
+    open(i);
+  });
+  document.getElementById('prClose').addEventListener('click', () => dlg.close());
+  document.getElementById('prPrev').addEventListener('click', () => open(idx - 1));
+  document.getElementById('prNext').addEventListener('click', () => open(idx + 1));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') open(idx + 1); if (e.key === 'ArrowLeft') open(idx - 1); });
+
+  if (!reduce) document.querySelectorAll('[data-count]').forEach(el => {
+    const n = +el.dataset.count, t0 = performance.now();
+    const step = now => { const p = Math.min(1, (now - t0) / 900); el.textContent = Math.round(n * (1 - Math.pow(1-p, 3))); if (p < 1) requestAnimationFrame(step); };
+    el.textContent = '0'; requestAnimationFrame(step);
+  });
 })();
 </script>
 </body>
