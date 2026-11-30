@@ -42,9 +42,9 @@
   .face:hover .nm, .face:focus-visible .nm{ opacity:1; }
   .face{ animation:bob 6s ease-in-out infinite; animation-delay:var(--d); }
   @keyframes bob{ 0%,100%{ translate:0 0; } 50%{ translate:0 -8px; } }
-  .cluster .glow{ position:absolute; left:50%; top:50%; width:260px; height:260px; transform:translate(-50%,-50%); border-radius:50%; border:1px dashed rgba(255,255,255,.18); }
-  .cluster .glow.two{ width:380px; height:380px; border-color:rgba(255,255,255,.1); }
-  @media (max-width:900px){ .cluster .glow{ width:200px; height:200px; } .cluster .glow.two{ width:290px; height:290px; } }
+  .cluster .glow{ position:absolute; left:50%; top:50%; width:300px; height:300px; transform:translate(-50%,-50%); border-radius:50%; border:1px dashed rgba(255,255,255,.18); }
+  .cluster .glow.two{ width:96%; height:88%; border-color:rgba(255,255,255,.1); }
+  @media (max-width:900px){ .cluster .glow{ width:220px; height:220px; } }
 
   .section-head h2{ font-size:clamp(26px,3vw,34px); letter-spacing:-.025em; }
 
@@ -284,7 +284,7 @@
         : `<button class="card" data-p="${slug(p.name)}"><div class="ph"><img src="${T}${p.img}" alt="" loading="lazy" /></div><div class="cap"><div class="nm">${esc(p.name)}</div><div class="lv">${esc(p.lv)}</div></div></button>`).join('')}</div>
     </div>`).join('');
 
-  const spots = [[50,48,118],[24,24,82],[78,22,82],[86,62,74],[18,70,74],[50,10,62],[62,86,66],[36,88,60],[8,44,56],[92,38,56],[72,44,58],[30,48,58]];
+  const spots = [[50,33,104],[36,62,104],[64,62,104],[66,9,64],[90,32,64],[90,64,64],[66,87,64],[34,87,64],[10,64,64],[10,32,64],[34,9,64]];
   const ringOf = p => p.fac ? '#8FB8FF' : p.pc;
   const cl = document.getElementById('cluster'), small = innerWidth < 900;
   PEOPLE.slice(0, spots.length).forEach((p,i) => {
