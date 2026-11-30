@@ -54,7 +54,7 @@
   .faculty-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
   @media (max-width:900px){ .faculty-grid{ grid-template-columns:1fr; } }
   .fcard{ background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden; text-align:left; padding:0; font:inherit; color:var(--text); cursor:pointer; transition:transform .2s, box-shadow .2s; display:flex; flex-direction:column; }
-  .fcard:hover{ transform:translateY(-4px); box-shadow:0 18px 36px rgba(10,47,82,.12); border-color:color-mix(in srgb, var(--accent) 45%, #fff); }
+  .fcard:hover{ box-shadow:0 22px 40px rgba(10,47,82,.16); border-color:color-mix(in srgb, var(--accent) 45%, #fff); }
   .fband{ height:64px; background:var(--band); position:relative; }
   .fband{ border-bottom:0; }
   .fband::before{ content:""; position:absolute; inset:0; background:radial-gradient(circle at 1px 1px, rgba(255,255,255,.18) 1px, transparent 0) 0 0/14px 14px; }
@@ -67,6 +67,31 @@
   .faffil{ margin:0; font-size:13.5px; color:var(--muted); line-height:1.5; }
   .chip-row{ display:flex; flex-wrap:wrap; gap:6px; }
   .chip{ font-size:12px; font-weight:600; padding:5px 10px; border-radius:999px; background:color-mix(in srgb, var(--accent) 10%, #fff); color:color-mix(in srgb, var(--accent) 80%, #132435); }
+
+  /* ---------- Faculty: tilt + expertise explorer ---------- */
+  .faculty-grid{ perspective:1100px; }
+  .fcard{ position:relative; transform-style:preserve-3d; transition:transform .25s ease, box-shadow .25s, opacity .3s, filter .3s; will-change:transform; }
+  .fcard.tilting{ transition:transform .06s linear, box-shadow .25s, opacity .3s, filter .3s; }
+  .fcard .glare{ position:absolute; inset:0; pointer-events:none; border-radius:inherit; opacity:0; transition:opacity .25s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.55), transparent 45%); mix-blend-mode:soft-light; z-index:2; }
+  .fcard:hover .glare{ opacity:1; }
+  .fcard .fav{ transition:transform .3s; }
+  .fcard:hover .fav{ transform:translateZ(30px) scale(1.06); }
+  .fband::after{ content:""; position:absolute; inset:0; background:linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%); background-size:250% 100%; background-position:120% 0; transition:background-position .9s ease; }
+  .fcard:hover .fband::after{ background-position:-40% 0; }
+  .faculty-grid.focus .fcard:not(.match){ opacity:.4; filter:grayscale(.6); }
+  .faculty-grid.focus .fcard.match{ box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 55%, #fff), 0 18px 36px rgba(10,47,82,.14); }
+  .chip{ transition:background .2s, color .2s, transform .2s, box-shadow .2s; }
+  .chip.hit{ background:var(--accent); color:#fff; transform:translateY(-2px); box-shadow:0 6px 14px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .xp{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:-8px 0 18px; }
+  .xp .lead{ font-size:14px; color:var(--muted); margin-right:4px; }
+  .xpbtn{ font:600 13px/1 var(--sans); color:var(--text); background:#fff; border:1px solid var(--border); border-radius:999px; padding:8px 12px; cursor:pointer; display:inline-flex; align-items:center; gap:7px; transition:border-color .2s, background .2s, color .2s; }
+  .xpbtn .dots{ display:inline-flex; gap:3px; }
+  .xpbtn .dots i{ width:8px; height:8px; border-radius:50%; }
+  .xpbtn:hover{ border-color:var(--teal); }
+  .xpbtn[aria-pressed="true"]{ background:var(--navy); color:#fff; border-color:var(--navy); }
+  .xpbtn.shared{ font-weight:700; }
+  .xpnote{ width:100%; font-size:13px; color:var(--muted); min-height:1.2em; margin-top:2px; }
 
   /* ---------- Filter: class ladder ---------- */
   .filter{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:18px; }
@@ -183,6 +208,7 @@
 
     <section class="section container" id="faculty" style="scroll-margin-top:70px;">
       <div class="section-head"><h2>Faculty leads</h2></div>
+      <div class="xp" id="xp"><span class="lead">Explore expertise:</span></div>
       <div class="faculty-grid" id="facGrid"></div>
     </section>
 
@@ -266,15 +292,50 @@
   GROUPS.forEach(g => g.people.forEach(p => { if (!p.tbd) PEOPLE.push({ ...p, pc:g.hex, g:g.k }); }));
 
   document.getElementById('facGrid').innerHTML = FAC.map(f => `
-    <button class="fcard" data-p="${slug(f.name)}" style="--band:${f.band};--accent:${f.accent}">
+    <button class="fcard" data-p="${slug(f.name)}" style="--band:${f.band};--accent:${f.accent}"><span class="glare" aria-hidden="true"></span>
       <div class="fband"><span class="lab">${esc(f.lab)}</span></div>
       <div class="fbody">
         <div class="fav"><img src="${T}${f.img}" alt="" /></div>
         <div><h3 class="fname">${esc(f.name)}</h3><p class="frole">${esc(f.role)}</p></div>
         <p class="faffil">${esc(f.affil)}</p>
-        <div class="chip-row">${f.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+        <div class="chip-row">${f.chips.map(c => `<span class="chip" data-x="${esc(c)}">${esc(c)}</span>`).join('')}</div>
       </div>
     </button>`).join('');
+
+  // Expertise explorer
+  const facGrid = document.getElementById('facGrid'), xp = document.getElementById('xp');
+  const ALLX = [...new Set(FAC.flatMap(f => f.chips))];
+  const owners = x => FAC.filter(f => f.chips.includes(x));
+  xp.insertAdjacentHTML('beforeend', ALLX.map(x => { const o = owners(x);
+    return `<button class="xpbtn ${o.length>1?'shared':''}" data-x="${esc(x)}" aria-pressed="false"><span class="dots" aria-hidden="true">${o.map(f => `<i style="background:${f.accent}"></i>`).join('')}</span>${esc(x)}</button>`; }).join('') + '<div class="xpnote" id="xpnote" aria-live="polite"></div>');
+  let pinned = null;
+  function focusX(x){
+    facGrid.classList.toggle('focus', !!x);
+    facGrid.querySelectorAll('.fcard').forEach((c,i) => c.classList.toggle('match', !!x && FAC[i].chips.includes(x)));
+    facGrid.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('hit', !!x && ch.dataset.x === x));
+    xp.querySelectorAll('.xpbtn').forEach(b => b.setAttribute('aria-pressed', b.dataset.x === pinned ? 'true' : 'false'));
+    const o = x ? owners(x).map(f => f.name.replace('Dr. ','')) : [];
+    document.getElementById('xpnote').textContent = !x ? 'Areas marked with more than one dot are shared across faculty.' : o.length > 1 ? `${x} is shared by ${o.join(' and ')}.` : `${x}: ${o[0]}.`;
+  }
+  xp.addEventListener('click', e => { const b = e.target.closest('.xpbtn'); if (!b) return; pinned = pinned === b.dataset.x ? null : b.dataset.x; focusX(pinned); });
+  xp.addEventListener('mouseover', e => { const b = e.target.closest('.xpbtn'); if (b) focusX(b.dataset.x); });
+  xp.addEventListener('mouseleave', () => focusX(pinned));
+  facGrid.addEventListener('mouseover', e => { const c = e.target.closest('.chip'); if (c) focusX(c.dataset.x); });
+  facGrid.addEventListener('mouseout', e => { if (e.target.closest('.chip')) focusX(pinned); });
+  focusX(null);
+
+  // 3D tilt + glare
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches){
+    facGrid.querySelectorAll('.fcard').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.classList.add('tilting');
+        card.style.transform = `rotateX(${(0.5 - y) * 8}deg) rotateY(${(x - 0.5) * 10}deg) translateY(-4px)`;
+        card.style.setProperty('--mx', (x*100) + '%'); card.style.setProperty('--my', (y*100) + '%');
+      });
+      card.addEventListener('pointerleave', () => { card.classList.remove('tilting'); card.style.transform = ''; });
+    });
+  }
 
   const ORDER = ['fs','jr','sr','gr','pm'];
   const ICON = { fs:'<path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10v5c3 2 9 2 12 0v-5"/>', jr:'<path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-6h6v6"/>', sr:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/>', gr:'<path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/>', pm:'<path d="M7 11a4 4 0 1 1 0-.01M17 11a4 4 0 1 1 0-.01"/><path d="M2 20c1-3 3-4.5 5-4.5s4 1.5 5 4.5M12 20c1-3 3-4.5 5-4.5s4 1.5 5 4.5"/>' };
