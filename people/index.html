@@ -9,7 +9,9 @@
 <link rel="stylesheet" href="../assets/style.css" />
 <style>
   :root{
-    --g-fac:#0A2F52; --g-gr:#1F4E79; --g-sr:#2F7A8C; --g-jr:#5BA3B0; --g-fs:#A9D3DA; --g-pm:#8A9AA8;
+    --g-fac:#0A2F52; --g-gr:#6A6FC4; --g-sr:#D27C6F; --g-jr:#C98F45; --g-fs:#3FA3B4; --g-pm:#55A582;
+    --b-gr:linear-gradient(135deg,#6E62C2,#5A7FC0); --b-sr:linear-gradient(135deg,#C9675F,#D98E74); --b-jr:linear-gradient(135deg,#B9772F,#D29E52);
+    --b-fs:linear-gradient(135deg,#2F8FA2,#55B3BF); --b-pm:linear-gradient(135deg,#3F8E6E,#6AB38F);
   }
 
   /* ---------- Hero ---------- */
@@ -70,20 +72,21 @@
   .filter{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:18px; }
   .ladder{ display:flex; gap:6px; height:92px; }
   .rung{ flex:var(--n) 1 0; min-width:64px; position:relative; border:0; border-radius:14px; cursor:pointer; text-align:left; padding:12px 14px; overflow:hidden;
-    background:var(--gc); color:var(--tc); font:inherit; transition:flex-grow .45s cubic-bezier(.3,.7,.2,1), opacity .3s, box-shadow .2s; display:flex; flex-direction:column; justify-content:space-between; }
+    background:var(--bg-r); color:#fff; font:inherit; box-shadow:0 6px 16px color-mix(in srgb, var(--gc) 25%, transparent); transition:flex-grow .45s cubic-bezier(.3,.7,.2,1), opacity .3s, box-shadow .2s; display:flex; flex-direction:column; justify-content:space-between; }
   .rung:hover, .rung:focus-visible{ flex-grow:calc(var(--n) + 3); }
   .rung b{ font:800 26px/1 var(--display); }
   .rung .lbl{ font:600 13px/1.2 var(--sans); white-space:nowrap; opacity:.9; }
   .rung .faces{ position:absolute; right:12px; bottom:12px; display:flex; opacity:0; transform:translateY(6px); transition:opacity .25s, transform .25s; }
   .rung:hover .faces, .rung:focus-visible .faces, .rung[aria-pressed="true"] .faces{ opacity:1; transform:none; }
-  .rung .faces img, .rung .faces i{ width:30px; height:30px; border-radius:50%; object-fit:cover; border:2px solid var(--gc); margin-left:-8px; background:rgba(255,255,255,.35); display:block; }
-  .rung.pm{ background:#fff; border:1.5px dashed #9FB1BE; }
+  .rung .faces img, .rung .faces i{ width:30px; height:30px; border-radius:50%; object-fit:cover; border:2px solid #fff; margin-left:-8px; background:rgba(255,255,255,.35); display:block; }
+  .rung::before{ content:""; position:absolute; inset:0; background:radial-gradient(circle at 1px 1px, rgba(255,255,255,.18) 1px, transparent 0) 0 0/14px 14px; pointer-events:none; }
+  .rung .icon{ position:absolute; right:12px; top:12px; width:22px; height:22px; opacity:.55; }
+  .rung:hover .icon, .rung[aria-pressed="true"] .icon{ opacity:0; }
   .ladder.filtered .rung:not([aria-pressed="true"]){ opacity:.35; }
-  .rung[aria-pressed="true"]{ box-shadow:0 0 0 3px #fff, 0 0 0 5px var(--navy); }
+  .rung[aria-pressed="true"]{ box-shadow:0 0 0 3px #fff, 0 0 0 5px var(--gc); }
   @media (max-width:700px){ .rung .lbl{ white-space:normal; } .ladder{ height:auto; flex-wrap:wrap; } .rung{ flex:1 1 40%; min-height:72px; } .rung:hover{ flex-grow:1; } .rung .faces{ display:none; } }
   .ladder-foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; flex-wrap:wrap; }
   .scale{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted); }
-  .scale i{ width:90px; height:6px; border-radius:999px; background:linear-gradient(90deg, var(--g-fs), var(--g-jr), var(--g-sr), var(--g-gr)); }
   .allbtn{ font:600 13px/1 var(--sans); color:var(--navy); background:var(--navySoft); border:0; border-radius:999px; padding:9px 13px; cursor:pointer; }
   .allbtn[hidden]{ display:none; }
   .filter-note{ margin:10px 0 0; font-size:13.5px; color:var(--muted); }
@@ -186,11 +189,11 @@
     <section class="section container" id="students" style="padding-top:8px;scroll-margin-top:70px;">
       <div class="section-head">
         <h2>Student research team</h2>
-        <p>13 students across four class levels, plus a peer mentor. Hover a level to preview it, click to filter, or select anyone to see their profile.</p>
+        <p>13 students across four class levels, plus a peer mentor. Select anyone to see their profile.</p>
       </div>
       <div class="filter">
         <div class="ladder" id="ladder" role="group" aria-label="Filter by class level"></div>
-        <div class="ladder-foot"><span class="scale">Newest <i aria-hidden="true"></i> Most senior</span><button class="allbtn" id="allbtn" hidden>Show everyone (14)</button></div>
+        <div class="ladder-foot"><span class="scale">Hover a level to preview it, click to filter</span><button class="allbtn" id="allbtn" hidden>Show everyone (14)</button></div>
         <p class="filter-note" id="fnote" aria-live="polite"></p>
       </div>
       <div class="roster" id="roster"></div>
@@ -238,20 +241,20 @@
       affil:'Executive Director, I‑SMART (Institute for Smarter Cities, Spaces, and Health).', chips:['Smart Cities','Infrastructure Resilience','Disaster Monitoring','Edge AI'] }
   ];
   const GROUPS = [
-    { k:'gr', label:'Graduate', color:'var(--g-gr)', hex:'#1F4E79', note:'Showing 3 graduate researchers.', people:[
+    { k:'gr', label:'Graduate', color:'var(--g-gr)', hex:'#6A6FC4', note:'Showing 3 graduate researchers.', people:[
       { name:'Md Zarif Hossain', img:'zarif-hossain.jpg', lv:'Graduate researcher' },
       { name:'Muftiqur Rahman', img:'muftiqur-rahman.jpg', lv:'Graduate researcher' },
       { name:'Awal Ahmed Fime', img:'awal-ahmed-fime.jpg', lv:'Graduate researcher' } ] },
-    { k:'sr', label:'Seniors', color:'var(--g-sr)', hex:'#2F7A8C', note:'Showing 1 senior.', people:[
+    { k:'sr', label:'Seniors', color:'var(--g-sr)', hex:'#D27C6F', note:'Showing 1 senior.', people:[
       { name:'Alexandra Sanzare', img:'alexandra-sanzare.jpg', lv:'Senior' } ] },
-    { k:'jr', label:'Juniors', color:'var(--g-jr)', hex:'#5BA3B0', note:"Showing 2 juniors. Names will be added as they're confirmed.", people:[
+    { k:'jr', label:'Juniors', color:'var(--g-jr)', hex:'#C98F45', note:"Showing 2 juniors. Names will be added as they're confirmed.", people:[
       { tbd:true, lv:'Junior' }, { tbd:true, lv:'Junior' } ] },
-    { k:'fs', label:'Freshmen & sophomores', color:'var(--g-fs)', hex:'#A9D3DA', note:'Showing 7 freshmen and sophomores. They join early and stay for several semesters.', people:[
+    { k:'fs', label:'Freshmen & sophomores', color:'var(--g-fs)', hex:'#3FA3B4', note:'Showing 7 freshmen and sophomores. They join early and stay for several semesters.', people:[
       { name:'Daniel Marsh', img:'daniel-marsh.jpg', lv:'Sophomore' },
       { name:'Evelyn Ly', img:'evelyn-ly.jpg', lv:'Freshman' },
       { name:'Diego Astudillo', img:'diego-astudillo.jpg', lv:'Freshman' },
       { tbd:true, lv:'Freshman / sophomore' }, { tbd:true, lv:'Freshman / sophomore' }, { tbd:true, lv:'Freshman / sophomore' }, { tbd:true, lv:'Freshman / sophomore' } ] },
-    { k:'pm', label:'Peer mentor', color:'var(--g-pm)', hex:'#8A9AA8', note:"The peer mentor is the team's liaison, helping with onboarding and reminders.", people:[
+    { k:'pm', label:'Peer mentor', color:'var(--g-pm)', hex:'#55A582', note:"The peer mentor is the team's liaison, helping with onboarding and reminders.", people:[
       { name:'Shelly Abramov', img:'shelly-abramov.jpg', lv:'Peer mentor' } ] }
   ];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -274,12 +277,12 @@
     </button>`).join('');
 
   const ORDER = ['fs','jr','sr','gr','pm'];
-  const TXT = { fs:'#0A2F52', jr:'#0A2F52', sr:'#fff', gr:'#fff', pm:'#0A2F52' };
+  const ICON = { fs:'<path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10v5c3 2 9 2 12 0v-5"/>', jr:'<path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-6h6v6"/>', sr:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/>', gr:'<path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/>', pm:'<path d="M7 11a4 4 0 1 1 0-.01M17 11a4 4 0 1 1 0-.01"/><path d="M2 20c1-3 3-4.5 5-4.5s4 1.5 5 4.5M12 20c1-3 3-4.5 5-4.5s4 1.5 5 4.5"/>' };
   document.getElementById('ladder').innerHTML = ORDER.map(k => {
     const g = GROUPS.find(x => x.k === k);
     const faces = g.people.slice(0,4).map(p => p.tbd ? '<i></i>' : `<img src="${T}${p.img}" alt="" />`).join('');
-    return `<button class="rung ${k==='pm'?'pm':''}" data-f="${k}" style="--n:${Math.max(1.4, g.people.length)};--gc:${g.color};--tc:${TXT[k]}" aria-pressed="false" aria-label="${esc(g.label)}: ${g.people.length}">
-      <b>${g.people.length}</b><span class="lbl">${esc(g.label)}</span><span class="faces" aria-hidden="true">${faces}</span></button>`;
+    return `<button class="rung ${k==='pm'?'pm':''}" data-f="${k}" style="--n:${Math.max(1.4, g.people.length)};--gc:${g.color};--bg-r:var(--b-${k})" aria-pressed="false" aria-label="${esc(g.label)}: ${g.people.length}">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg><b>${g.people.length}</b><span class="lbl">${esc(g.label)}</span><span class="faces" aria-hidden="true">${faces}</span></button>`;
   }).join('');
 
   const silhouette = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z"/></svg>';
@@ -321,7 +324,7 @@
     dlg.querySelector('.pr-top').style.background = p.pc;
     document.getElementById('prImg').src = T + p.img; document.getElementById('prImg').alt = p.name;
     document.getElementById('prName').textContent = p.name;
-    const lv = document.getElementById('prLv'); lv.textContent = p.fac ? p.lab : p.lv; lv.style.background = p.fac ? p.accent : p.pc; lv.style.color = ['fs','jr','pm'].includes(p.g) ? 'var(--navy)' : '#fff';
+    const lv = document.getElementById('prLv'); lv.textContent = p.fac ? p.lab : p.lv; lv.style.background = p.fac ? p.accent : p.pc; lv.style.color = '#fff';
     document.getElementById('prAffil').textContent = p.fac ? p.affil : (p.g === 'pm' ? 'Peer mentor for the CoastSight VIP team.' : `${p.lv} on the CoastSight VIP research team.`);
     document.getElementById('prChips').innerHTML = (p.chips || []).map(c => `<span class="chip" style="--accent:${p.accent}">${esc(c)}</span>`).join('');
     if (!dlg.open) dlg.showModal();
