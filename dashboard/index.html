@@ -253,7 +253,7 @@
 
 <script>
 (() => {
-  const STORAGE_KEY = 'coastsight_vip_dashboard_v4';
+  const STORAGE_KEY = 'coastsight_vip_dashboard_v5';
 
   const DEFAULT = {
     budget: { total: 48000, mentor: 1500, travel: 0 },
@@ -267,8 +267,8 @@
 
       // Recruitment
       { id:'review-list-1', cat:'Recruitment', title:'Review first interest list (mid-October)', desc:'Mark accepts; ensure 5–7 freshmen/sophomores reserved.', status:'Done', done:true },
-      { id:'review-list-2', cat:'Recruitment', title:'Review second candidate group (around Nov 18, if needed)', desc:'Fill remaining needs; confirm team size ~12–20.', status:'Todo', done:false },
-      { id:'finalize-team', cat:'Recruitment', title:'Finalize team in December', desc:'Confirm IDS registration, RCR, assignments, onboarding plan.', status:'Todo', done:false },
+      { id:'review-list-2', cat:'Recruitment', title:'Review second candidate group (around Nov 18, if needed)', desc:'Fill remaining needs; confirm team size ~12–20.', status:'Done', done:true },
+      { id:'finalize-team', cat:'Recruitment', title:'Finalize team in December', desc:'Confirm IDS registration, RCR, assignments, onboarding plan.', status:'Doing', done:false },
 
       // Launch
       { id:'kickoff', cat:'Launch', title:'Run Spring 2027 kickoff meeting', desc:'Set meeting calendar, roles, sub-teams, and initial deliverables.', status:'Todo', done:false },
@@ -291,7 +291,7 @@
   };
 
   const ORDER = ['Immediate','Recruitment','Launch','Summer','Budget'];
-  const PHASE_START = ['2026-09-01','2026-10-15','2026-11-06','2026-11-18','2026-12-01','2027-01-12','2027-05-10'];
+  const PHASE_START = ['2026-09-01','2026-10-15','2026-11-06','2026-11-18','2026-11-25','2027-01-12','2027-05-10'];
   const el = (id) => document.getElementById(id);
   const qEl = el('q'), catEl = el('cat'), statusEl = el('status');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
