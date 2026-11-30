@@ -52,19 +52,19 @@
   .faculty-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
   @media (max-width:900px){ .faculty-grid{ grid-template-columns:1fr; } }
   .fcard{ background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden; text-align:left; padding:0; font:inherit; color:var(--text); cursor:pointer; transition:transform .2s, box-shadow .2s; display:flex; flex-direction:column; }
-  .fcard:hover{ transform:translateY(-4px); box-shadow:0 18px 36px rgba(10,47,82,.12); border-color:var(--teal); }
+  .fcard:hover{ transform:translateY(-4px); box-shadow:0 18px 36px rgba(10,47,82,.12); border-color:color-mix(in srgb, var(--accent) 45%, #fff); }
   .fband{ height:64px; background:var(--band); position:relative; }
-  .fband{ border-bottom:1px solid var(--border); }
-  .fband::before{ content:""; position:absolute; inset:0; background:radial-gradient(circle at 1px 1px, rgba(10,47,82,.10) 1px, transparent 0) 0 0/14px 14px; }
-  .fband .lab{ position:absolute; right:12px; top:12px; font:700 12px/1 var(--sans); color:var(--navy); background:#fff; border:1px solid var(--border); padding:6px 9px; border-radius:999px; }
+  .fband{ border-bottom:0; }
+  .fband::before{ content:""; position:absolute; inset:0; background:radial-gradient(circle at 1px 1px, rgba(255,255,255,.18) 1px, transparent 0) 0 0/14px 14px; }
+  .fband .lab{ position:absolute; right:12px; top:12px; font:700 12px/1 var(--sans); color:#fff; background:rgba(0,0,0,.18); padding:6px 9px; border-radius:999px; }
   .fbody{ padding:0 20px 20px; display:flex; flex-direction:column; gap:10px; }
   .fav{ position:relative; z-index:1; width:80px; height:80px; border-radius:18px; overflow:hidden; margin-top:-40px; border:4px solid #fff; box-shadow:0 8px 20px rgba(10,47,82,.18); }
   .fav img{ width:100%; height:100%; object-fit:cover; object-position:50% 25%; }
   .fname{ margin:0; font-size:18px; letter-spacing:-.01em; }
-  .frole{ margin:2px 0 0; font-size:13px; font-weight:600; color:var(--teal); }
+  .frole{ margin:2px 0 0; font-size:13px; font-weight:600; color:var(--accent); }
   .faffil{ margin:0; font-size:13.5px; color:var(--muted); line-height:1.5; }
   .chip-row{ display:flex; flex-wrap:wrap; gap:6px; }
-  .chip{ font-size:12px; font-weight:600; padding:5px 10px; border-radius:999px; background:var(--navySoft); color:var(--navy); }
+  .chip{ font-size:12px; font-weight:600; padding:5px 10px; border-radius:999px; background:color-mix(in srgb, var(--accent) 10%, #fff); color:color-mix(in srgb, var(--accent) 80%, #132435); }
 
   /* ---------- Filter: class ladder ---------- */
   .filter{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:18px; }
@@ -230,11 +230,11 @@
 (function(){
   const T = '../assets/team/';
   const FAC = [
-    { name:'Dr. Ahmed Imteaj', img:'imteaj.jpg', role:'Electrical Engineering and Computer Science', lab:'SPEED Lab', band:'linear-gradient(120deg,#DCE8F2,#EEF4F8)', accent:'#1F4E79',
+    { name:'Dr. Ahmed Imteaj', img:'imteaj.jpg', role:'Electrical Engineering and Computer Science', lab:'SPEED Lab', band:'linear-gradient(120deg,#8576C9,#6A86BE)', accent:'#5A4BAE',
       affil:'Director, SPEED Lab (Secure Prediction, Edge AI & Multimodal LLM Lab). Faculty Fellow, FAU I‑SMART.', chips:['Artificial Intelligence','Edge AI','Multimodal LLMs','Generative AI'] },
-    { name:'Dr. Stephanie Wakefield', img:'wakefield.jpg', role:'Urban and Regional Planning', lab:'VPT Lab', band:'linear-gradient(120deg,#D9ECEE,#EEF6F6)', accent:'#1F4E79',
+    { name:'Dr. Stephanie Wakefield', img:'wakefield.jpg', role:'Urban and Regional Planning', lab:'VPT Lab', band:'linear-gradient(120deg,#4E979C,#77B79A)', accent:'#2E7C80',
       affil:'Director, Visual Planning Technology (VPT) Lab.', chips:['Planning Technologies','Spatial Analytics','Coastal Resilience'] },
-    { name:'Dr. Jason Hallstrom', img:'hallstrom.jpg', role:'Electrical Engineering and Computer Science', lab:'I‑SMART', band:'linear-gradient(120deg,#E3E8EF,#F1F4F7)', accent:'#1F4E79',
+    { name:'Dr. Jason Hallstrom', img:'hallstrom.jpg', role:'Electrical Engineering and Computer Science', lab:'I‑SMART', band:'linear-gradient(120deg,#D28A5E,#DFB373)', accent:'#B0602E',
       affil:'Executive Director, I‑SMART (Institute for Smarter Cities, Spaces, and Health).', chips:['Smart Cities','Infrastructure Resilience','Disaster Monitoring','Edge AI'] }
   ];
   const GROUPS = [
