@@ -8,82 +8,176 @@
 <link rel="icon" href="assets/logo-small.png" />
 <link rel="stylesheet" href="assets/style.css" />
 <style>
+  /* ---------- Hero: deep water ---------- */
+  .site-header.on-dark{ background:color-mix(in srgb, var(--deep) 94%, transparent); border-bottom-color:rgba(255,255,255,.08); }
+  .site-header.on-dark .brand .word b{ color:#fff; }
+  .site-header.on-dark .brand .word span{ color:var(--teal-2); }
+  .site-header.on-dark .nav-links a{ color:rgba(255,255,255,.72); }
+  .site-header.on-dark .nav-links a:hover{ background:rgba(255,255,255,.08); color:#fff; }
+  .site-header.on-dark .nav-links a.active{ background:rgba(11,192,207,.16); color:var(--teal-2); }
+
   .hero{
-    padding-top:64px; padding-bottom:40px; text-align:center;
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(11,192,207,.18), transparent 60%),
+      radial-gradient(900px 600px at -10% 110%, rgba(0,116,128,.30), transparent 60%),
+      var(--deep);
+    color:#fff; padding:56px 0 72px; overflow:hidden;
   }
-  .hero h1{
-    font-size:clamp(24px, 3.4vw, 34px); line-height:1.35; letter-spacing:-.015em;
-    margin:0 auto 22px; max-width:800px; font-weight:800;
+  .hero-top{ margin-top:22px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; }
+  @media (max-width:860px){ .hero-top{ grid-template-columns:1fr; gap:18px; } }
+  .wordmark{
+    font-family:var(--display); font-weight:800; letter-spacing:-.045em; line-height:.86;
+    font-size:clamp(64px, 11vw, 148px); margin:0;
+    font-variation-settings:"opsz" 96;
   }
-  .hero h1 .cs-coast{ color:var(--navy); }
-  .hero h1 .cs-sight{ color:var(--teal); }
-  .hero h1 .cs-rest{ color:var(--text); }
-  .hero-figure{ margin:4px auto 26px; max-width:640px; }
-  .hero-figure img{
-    width:100%; display:block; border-radius:16px; border:1px solid var(--border); box-shadow:var(--shadow);
+  .vh{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .hero .sub{
+    display:block; font-family:var(--display); font-weight:500; letter-spacing:-.015em; line-height:1.15;
+    font-size:clamp(20px, 2.3vw, 28px); color:rgba(255,255,255,.88); margin:0; max-width:24ch;
+    font-variation-settings:"opsz" 24;
   }
-  .hero-figure figcaption{ margin-top:10px; font-size:12.5px; color:var(--muted); }
-  .hero-figure figcaption a{ color:var(--teal); text-decoration:none; font-weight:650; }
-  .hero-figure figcaption a:hover{ text-decoration:underline; }
-  .hero p.lead{ color:var(--muted); font-size:17px; max-width:62ch; margin:0 auto 28px; }
-  .hero .actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .hero-side p{ color:rgba(255,255,255,.74); font-size:16.5px; line-height:1.6; margin:0 0 22px; max-width:46ch; }
+  .hero .actions{ display:flex; gap:10px; flex-wrap:wrap; }
+  .btn-light{ background:#fff; color:var(--deep); }
+  .btn-light:hover{ transform:translateY(-1px); box-shadow:0 10px 24px rgba(0,0,0,.25); }
+  .btn-outline-light{ border-color:rgba(255,255,255,.3); color:#fff; }
+  .btn-outline-light:hover{ background:rgba(255,255,255,.08); }
 
-  .stats{ display:flex; gap:28px; justify-content:center; flex-wrap:wrap; margin-top:44px; }
-  .stat{ text-align:center; min-width:140px; }
-  .stat .v{ font-size:26px; font-weight:800; color:var(--navy); letter-spacing:-.02em; }
-  .stat .k{ font-size:13px; color:var(--muted); margin-top:2px; }
+  /* ---------- Interactive scene ---------- */
+  .scene{ margin-top:44px; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:18px; align-items:stretch; }
+  @media (max-width:980px){ .scene{ grid-template-columns:1fr; } }
+  .scene-img{ position:relative; border-radius:18px; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.1); }
+  .scene-img img{ width:100%; height:auto; }
+  .scan{
+    position:absolute; top:0; bottom:0; left:0; width:90px; pointer-events:none; opacity:0;
+    background:linear-gradient(90deg, transparent, rgba(11,192,207,.35) 85%, rgba(255,255,255,.9) 99%, transparent);
+    mix-blend-mode:screen; transform:translateX(-100px);
+    animation:sweep 3.2s ease-in-out .6s 1 forwards;
+  }
+  @keyframes sweep{ 0%{ opacity:1; transform:translateX(-100px); } 92%{ opacity:1; } 100%{ opacity:0; transform:translateX(var(--w, 1000px)); } }
+  .hotspot{
+    position:absolute; transform:translate(-50%,-50%); width:30px; height:30px; border-radius:50%;
+    border:0; padding:0; cursor:pointer; background:transparent;
+  }
+  .hotspot::before, .hotspot::after{ content:""; position:absolute; inset:0; border-radius:50%; }
+  .hotspot::before{ background:var(--amber); inset:9px; box-shadow:0 0 0 3px rgba(6,32,56,.55); transition:transform .2s; }
+  .hotspot::after{ border:2px solid var(--amber); opacity:0; animation:ping 2.4s ease-out 3s infinite; }
+  .hotspot:hover::before{ transform:scale(1.25); }
+  .hotspot[aria-pressed="true"]::before{ background:#fff; transform:scale(1.3); }
+  .hotspot[aria-pressed="true"]::after{ border-color:#fff; opacity:1; animation:none; inset:-4px; }
+  @keyframes ping{ 0%{ transform:scale(.6); opacity:.9; } 80%,100%{ transform:scale(1.8); opacity:0; } }
+  .hotspot .tip{
+    position:absolute; left:50%; bottom:calc(100% + 6px); transform:translateX(-50%); white-space:nowrap;
+    background:var(--deep); color:#fff; font:600 12px/1 var(--sans); padding:6px 9px; border-radius:7px;
+    opacity:0; pointer-events:none; transition:opacity .15s;
+  }
+  .hotspot:hover .tip, .hotspot:focus-visible .tip{ opacity:1; }
 
-  .pages{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-  @media (max-width:900px){ .pages{ grid-template-columns:1fr 1fr; } }
-  @media (max-width:600px){ .pages{ grid-template-columns:1fr; } }
-  .pagecard{
-    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
-    box-shadow:var(--shadow); padding:26px; text-decoration:none; color:var(--text);
-    display:flex; flex-direction:column; gap:14px; transition:transform .15s, box-shadow .15s;
+  .readout{
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:18px;
+    padding:20px; display:flex; flex-direction:column; gap:12px; min-height:240px;
   }
-  .pagecard:hover{ transform:translateY(-3px); box-shadow:0 16px 34px rgba(10,47,82,.14); }
-  .pagecard .tag{
-    font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
-    color:var(--teal); background:var(--tealSoft); display:inline-block; padding:5px 10px;
-    border-radius:999px; width:max-content;
+  .readout h2{ margin:0; font-size:19px; letter-spacing:-.01em; color:#fff; }
+  .readout .ask{ font-size:13.5px; color:rgba(255,255,255,.62); margin:0; }
+  .readout .answer{
+    font-size:15.5px; line-height:1.6; color:#fff; margin:0; min-height:5.5em;
+    border-left:2px solid var(--amber); padding-left:12px;
   }
-  .pagecard h3{ margin:0; font-size:20px; letter-spacing:-.01em; }
-  .pagecard p{ margin:0; color:var(--muted); font-size:14.5px; }
-  .pagecard .go{ margin-top:auto; font-weight:700; font-size:14px; color:var(--navy); display:flex; align-items:center; gap:6px; }
-  .pagecard:hover .go{ color:var(--teal); }
+  .readout .answer.idle{ color:rgba(255,255,255,.62); border-left-color:rgba(255,255,255,.2); }
+  .caret{ display:inline-block; width:.5em; height:1.05em; background:var(--amber); vertical-align:-.15em; margin-left:2px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
+  .chips button{
+    font:600 12.5px/1 var(--sans); color:#fff; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
+    padding:7px 10px; border-radius:999px; cursor:pointer;
+  }
+  .chips button:hover{ background:rgba(255,255,255,.14); }
+  .chips button[aria-pressed="true"]{ background:var(--amber); color:var(--deep); border-color:var(--amber); }
+  .readout .fine{ font-size:11.5px; color:rgba(255,255,255,.5); margin:0; line-height:1.45; }
+  .readout .fine a{ color:rgba(255,255,255,.7); }
 
-  .keywords-row{
-    display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; margin:0 0 24px;
+  /* ---------- Pipeline ---------- */
+  .pipeline-head{ max-width:620px; margin-bottom:28px; }
+  .pipeline-head h2{ font-size:clamp(26px,3vw,34px); letter-spacing:-.025em; margin:0 0 10px; line-height:1.1; }
+  .pipeline-head p{ margin:0; color:var(--muted); font-size:16px; }
+  .pipeline{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+  @media (max-width:860px){ .pipeline{ grid-template-columns:1fr 1fr; row-gap:28px; } }
+  @media (max-width:520px){ .pipeline{ grid-template-columns:1fr; } }
+  .pipeline li{ padding:0 22px 0 0; position:relative; }
+  .pipeline .num{
+    width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
+    font:700 15px/1 var(--display); color:#fff; background:var(--navy); position:relative; z-index:1;
   }
-  .kw-label{
-    font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em;
-    color:var(--muted); margin-right:4px;
-  }
-  .kw-chip{
-    font-size:12.5px; font-weight:600; color:var(--navy); background:var(--navySoft);
-    padding:6px 12px; border-radius:999px;
-  }
+  .pipeline li:nth-child(n+3) .num{ background:var(--teal); }
+  .pipeline li.now .num{ box-shadow:0 0 0 5px var(--tealSoft); }
+  .pipeline li::before{ content:""; position:absolute; top:19px; left:38px; right:0; height:2px; background:var(--border); }
+  .pipeline li:last-child::before{ display:none; }
+  @media (max-width:860px){ .pipeline li::before{ display:none; } }
+  .pipeline h3{ margin:16px 0 6px; font-size:18px; letter-spacing:-.01em; }
+  .pipeline p{ margin:0; color:var(--muted); font-size:14.5px; line-height:1.55; }
+  .pipeline .when{ display:inline-block; margin-top:10px; font-size:12.5px; font-weight:600; color:var(--teal); }
 
-  .research-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:start; }
-  @media (max-width:900px){ .research-grid{ grid-template-columns:1fr; } }
-  .research-card h3{ margin:0 0 12px; font-size:18px; letter-spacing:-.01em; }
-  .research-card p{ margin:0 0 10px; font-size:14.5px; color:var(--muted); line-height:1.6; }
-  .research-card p:last-child{ margin-bottom:0; }
-  .research-card ul{ margin:0 0 10px; padding-left:18px; font-size:14.5px; color:var(--muted); line-height:1.6; }
-  .research-card ul li{ margin-bottom:6px; }
-  .research-card ul li:last-child{ margin-bottom:0; }
+  /* ---------- Tabs ---------- */
+  .story{ display:grid; grid-template-columns:260px minmax(0,1fr); gap:36px; align-items:start; }
+  @media (max-width:820px){ .story{ grid-template-columns:1fr; gap:18px; } }
+  .story h2{ font-size:clamp(26px,3vw,34px); letter-spacing:-.025em; margin:0 0 18px; line-height:1.1; }
+  .tablist{ display:flex; flex-direction:column; gap:4px; }
+  @media (max-width:820px){ .tablist{ flex-direction:row; flex-wrap:wrap; } }
+  .tablist button{
+    text-align:left; font:600 15.5px/1.2 var(--sans); color:var(--muted); background:transparent;
+    border:0; border-left:3px solid var(--border); padding:12px 14px; cursor:pointer; transition:color .15s, border-color .15s, background .15s;
+  }
+  @media (max-width:820px){ .tablist button{ border-left:0; border-bottom:3px solid var(--border); } }
+  .tablist button:hover{ color:var(--text); background:var(--surface2); }
+  .tablist button[aria-selected="true"]{ color:var(--navy); border-color:var(--teal); background:var(--surface); }
+  .tabpanel{ background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:30px 32px; }
+  .tabpanel[hidden]{ display:none; }
+  .tabpanel p{ margin:0 0 14px; font-size:16.5px; line-height:1.7; color:var(--text); max-width:68ch; }
+  .tabpanel p:last-child{ margin-bottom:0; }
+  .tabpanel .skills{ display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+  .tabpanel .skills span{ font-size:13px; font-weight:600; color:var(--navy); background:var(--navySoft); padding:6px 11px; border-radius:999px; }
+  .tabpanel.reveal{ animation:fadein .35s ease; }
+  @keyframes fadein{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+
+  /* ---------- Team strip ---------- */
+  .team{
+    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:28px; align-items:center;
+    background:var(--navy); color:#fff; border-radius:22px; padding:34px 36px; overflow:hidden;
+  }
+  @media (max-width:820px){ .team{ grid-template-columns:1fr; padding:28px 22px; } }
+  .team h2{ margin:0 0 8px; font-size:clamp(24px,2.6vw,30px); letter-spacing:-.02em; line-height:1.15; }
+  .team p{ margin:0 0 20px; color:rgba(255,255,255,.74); font-size:15.5px; max-width:52ch; }
+  .faces{ display:flex; flex-wrap:wrap; padding-left:14px; }
+  .faces a{ margin-left:-14px; display:block; border-radius:50%; transition:transform .2s; }
+  .faces a:hover, .faces a:focus-visible{ transform:translateY(-6px); z-index:2; }
+  .faces img{ width:64px; height:64px; border-radius:50%; object-fit:cover; border:3px solid var(--navy); }
+  @media (max-width:520px){ .faces img{ width:50px; height:50px; } }
+
+  /* ---------- More ---------- */
+  .more{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:700px){ .more{ grid-template-columns:1fr; } }
+  .more a{
+    display:flex; gap:18px; align-items:center; text-decoration:none; color:var(--text);
+    background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:20px 22px;
+    transition:border-color .15s, background .15s;
+  }
+  .more a:hover{ border-color:var(--teal); background:#fff; }
+  .more img{ width:120px; height:76px; object-fit:cover; border-radius:10px; flex:0 0 auto; }
+  .more h3{ margin:0 0 4px; font-size:18px; letter-spacing:-.01em; }
+  .more p{ margin:0; font-size:14px; color:var(--muted); }
+  .more .glyph{ width:120px; height:76px; border-radius:10px; flex:0 0 auto; background:var(--navySoft); display:grid; place-items:center; color:var(--navy); }
 </style>
 </head>
 <body>
 
-  <header class="site-header">
+  <header class="site-header on-dark">
     <nav class="site-nav">
-      <a class="brand" href="https://speedlab-git.github.io/coastsight/index.html">
+      <a class="brand" href="index.html">
         <img src="assets/logo-small.png" alt="CoastSight logo" />
         <span class="word"><b>Coast</b><span>Sight</span></span>
       </a>
       <div class="nav-links">
-        <a href="index.html" class="active">Home</a>
+        <a href="index.html" class="active" aria-current="page">Home</a>
         <a href="project/index.html">Project</a>
         <a href="people/index.html">People</a>
         <a href="dashboard/index.html">Dashboard</a>
@@ -92,107 +186,141 @@
   </header>
 
   <main>
-    <section class="hero container">
-      <div class="eyebrow">Vertically Integrated Projects (VIP) Research Team</div>
-      <h1><span class="cs-coast">Coast</span><span class="cs-sight">Sight</span><span class="cs-rest">: Generative and Vision-Language AI for Disaster Intelligence</span></h1>
-
-      <figure class="hero-figure">
-        <img src="assets/coastsight-hero.jpg" alt="CoastSight: Generative and Vision-Language AI for Disaster Intelligence — coastal city after a hurricane, with diffusion and vision-language AI analysis overlays" />
-        <figcaption>Official project figure — <a href="https://www.fau.edu/vip/projects/coastsight-coastal-ai-disaster-intelligence-/" target="_blank" rel="noopener">FAU Vertically Integrated Projects (VIP) Program ↗</a></figcaption>
-      </figure>
-
-      <p class="lead">
-        Generating realistic, controllable emergency-response scenarios from natural language —
-        starting with state-of-the-art text-to-image synthesis, and building toward temporally
-        coherent text-to-video simulations for training, planning, and decision support.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="project/index.html">Read the project overview</a>
-        <a class="btn btn-ghost" href="dashboard/index.html">Open the action-plan dashboard</a>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><div class="v">Generative Video</div><div class="k">Synthetic disaster footage</div></div>
-        <div class="stat"><div class="v">Vision-Language AI</div><div class="k">Disaster scene understanding</div></div>
-        <div class="stat"><div class="v">Spring 2027</div><div class="k">Planned VIP team launch</div></div>
-      </div>
-    </section>
-
-    <section class="section container" style="padding-top:0;">
-
-      <div class="research-grid">
-        <div class="card research-card">
-          <h3>Our Research</h3>
-          <p>
-            Disasters like floods, hurricanes, storm surges, and wildfires are growing more
-            frequent and severe — but there isn't nearly enough real disaster video footage to
-            train AI on, which makes it hard to build models that can reliably read a disaster
-            scene and support emergency response and urban planning.
-          </p>
-          <p>
-            CoastSight tackles this from both ends: generating realistic, <b>AI-ready disaster video</b>,
-            and training <b>vision-language models</b> that can understand, describe, and reason about
-            what's happening in a scene — turning raw footage into intelligence that emergency
-            managers, planners, and coastal communities can actually use.
-          </p>
+    <section class="hero">
+      <div class="container">
+        <h1 class="wordmark">CoastSight<span class="vh">: Generative and Vision-Language AI for Disaster Intelligence</span></h1>
+        <div class="hero-top">
+          <p class="sub" aria-hidden="true">Generative and vision-language AI for disaster intelligence</p>
+          <div class="hero-side">
+            <p>An FAU Vertically Integrated Projects team generating realistic coastal-disaster scenes from plain language, and teaching AI to read what's happening in them.</p>
+            <div class="actions">
+              <a class="btn btn-light" href="project/index.html">Read the project overview</a>
+              <a class="btn btn-outline-light" href="people/index.html">Meet the team</a>
+            </div>
+          </div>
         </div>
 
-        <div class="card research-card">
-          <h3>Our Strategy</h3>
-          <p>
-            Team members will build <b>generative models</b> that turn text prompts into realistic
-            coastal-disaster video, train <b>vision-language models</b> to interpret scenes, summarize
-            footage, and answer situational questions, and draw on <b>GIS</b>, urban-planning, and
-            environmental data to design realistic training scenarios — then test how well these
-            models hold up on real emergency-management and resilience tasks.
-          </p>
-          <p>
-            Along the way, students build hands-on skills in <b>generative AI</b>, <b>vision-language
-            modeling</b>, <b>computer vision</b>, <b>video analytics</b>, and <b>geospatial AI</b>.
-          </p>
-        </div>
+        <div class="scene">
+          <div class="scene-img">
+            <img src="assets/coastsight-hero.jpg" width="1672" height="941" alt="Coastal city after a hurricane: flooded roads, a collapsed bridge, rescue boats and emergency vehicles, with diffusion and vision-language AI analysis overlays" />
+            <div class="scan" aria-hidden="true"></div>
+            <button class="hotspot" data-k="bridge"   style="left:63%;top:39%;" aria-pressed="false"><span class="tip">Damaged bridge</span></button>
+            <button class="hotspot" data-k="boat"     style="left:40%;top:75%;" aria-pressed="false"><span class="tip">Rescue boat</span></button>
+            <button class="hotspot" data-k="vehicle"  style="left:59.5%;top:65%;" aria-pressed="false"><span class="tip">Emergency vehicle</span></button>
+            <button class="hotspot" data-k="flood"    style="left:61%;top:83%;" aria-pressed="false"><span class="tip">Flooded road</span></button>
+            <button class="hotspot" data-k="blocked"  style="left:69.5%;top:73%;" aria-pressed="false"><span class="tip">Blocked road</span></button>
+            <button class="hotspot" data-k="synthetic" style="left:21%;top:58%;" aria-pressed="false"><span class="tip">Generated frames</span></button>
+          </div>
 
-        <div class="card research-card">
-          <h3>Our Impact</h3>
-          <p>
-            The project aims to advance next-generation AI for <b>disaster-video understanding</b>,
-            close the disaster-data gap through <b>synthetic video generation</b>, strengthen
-            <b>emergency preparedness and response</b>, and help coastal communities become safer
-            and more <b>resilient</b> — while giving students hands-on experience in a fast-moving
-            area of AI research.
-          </p>
-          <p>
-            Together, generative AI and video intelligence turn disaster data into insight —
-            supporting more resilient cities and more sustainable coastal communities.
-          </p>
+          <aside class="readout" aria-live="polite">
+            <h2>Ask the scene</h2>
+            <p class="ask" id="ask">Pick a marker on the image, or a detection below.</p>
+            <p class="answer idle" id="answer">CoastSight's vision-language models are being built to look at disaster footage and describe, in plain words, what responders need to know.</p>
+            <div class="chips" id="chips">
+              <button data-k="bridge" aria-pressed="false">Damaged bridge</button>
+              <button data-k="boat" aria-pressed="false">Rescue boat</button>
+              <button data-k="vehicle" aria-pressed="false">Emergency vehicle</button>
+              <button data-k="flood" aria-pressed="false">Flooded road</button>
+              <button data-k="blocked" aria-pressed="false">Blocked road</button>
+              <button data-k="synthetic" aria-pressed="false">Generated frames</button>
+            </div>
+            <p class="fine">Illustrative answers showing the kind of output the team is working toward. Figure: <a href="https://www.fau.edu/vip/projects/coastsight-coastal-ai-disaster-intelligence-/" target="_blank" rel="noopener">FAU VIP Program</a>.</p>
+          </aside>
         </div>
       </div>
     </section>
 
     <section class="section container">
-      <div class="section-head" style="margin:0 auto 28px;text-align:center;max-width:640px;">
-        <h2>Three places to look</h2>
-        <p>The project overview explains what CoastSight is and where it's headed. Meet the people behind it. The dashboard tracks the team's live action plan, timeline, and budget.</p>
+      <div class="pipeline-head">
+        <h2>From a sentence to situational awareness</h2>
+        <p>Real disaster footage is scarce, so the team generates it, then trains models to understand it.</p>
       </div>
+      <ol class="pipeline">
+        <li class="now">
+          <div class="num">1</div>
+          <h3>Describe a scenario</h3>
+          <p>Write a prompt such as "storm surge flooding a coastal highway at dusk."</p>
+        </li>
+        <li class="now">
+          <div class="num">2</div>
+          <h3>Generate the scene</h3>
+          <p>Text-to-image models produce realistic, controllable disaster imagery.</p>
+          <span class="when">Where the team starts</span>
+        </li>
+        <li>
+          <div class="num">3</div>
+          <h3>Bring it to life as video</h3>
+          <p>Temporally coherent text-to-video turns stills into training footage.</p>
+          <span class="when">Next on the roadmap</span>
+        </li>
+        <li>
+          <div class="num">4</div>
+          <h3>Read the scene</h3>
+          <p>Vision-language models describe footage, summarize it, and answer questions about it.</p>
+        </li>
+      </ol>
+    </section>
 
-      <div class="pages">
-        <a class="pagecard" href="project/index.html">
-          <span class="tag">Project</span>
-          <h3>Project Overview</h3>
-          <p>What CoastSight is, how the text-to-image pipeline works today, the roadmap to text-to-video generation, and the expected impact on emergency preparedness.</p>
-          <span class="go">Explore the project →</span>
+    <section class="section container" style="padding-top:8px;">
+      <div class="story">
+        <div>
+          <h2>Why CoastSight</h2>
+          <div class="tablist" role="tablist" aria-label="About the research">
+            <button role="tab" id="t-problem" aria-controls="p-problem" aria-selected="true">The problem</button>
+            <button role="tab" id="t-approach" aria-controls="p-approach" aria-selected="false" tabindex="-1">Our approach</button>
+            <button role="tab" id="t-impact" aria-controls="p-impact" aria-selected="false" tabindex="-1">The impact</button>
+          </div>
+        </div>
+        <div>
+          <div class="tabpanel" role="tabpanel" id="p-problem" aria-labelledby="t-problem">
+            <p>Floods, hurricanes, storm surges, and wildfires are growing more frequent and severe. But there isn't nearly enough real disaster video to train AI on, which makes it hard to build models that can reliably read a disaster scene and support emergency response and urban planning.</p>
+            <p>CoastSight tackles this from both ends: generating realistic, AI-ready disaster video, and training vision-language models that understand, describe, and reason about what's happening in a scene, so emergency managers, planners, and coastal communities get intelligence they can use.</p>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="p-approach" aria-labelledby="t-approach" hidden>
+            <p>Team members build generative models that turn text prompts into realistic coastal-disaster video, and train vision-language models to interpret scenes, summarize footage, and answer situational questions. GIS, urban-planning, and environmental data shape realistic training scenarios, and the models are tested on real emergency-management and resilience tasks.</p>
+            <p>Along the way, students build hands-on skills in:</p>
+            <div class="skills"><span>Generative AI</span><span>Vision-language modeling</span><span>Computer vision</span><span>Video analytics</span><span>Geospatial AI</span></div>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="p-impact" aria-labelledby="t-impact" hidden>
+            <p>The project aims to advance AI for disaster-video understanding, close the disaster-data gap through synthetic video generation, strengthen emergency preparedness and response, and help coastal communities become safer and more resilient.</p>
+            <p>Students get hands-on experience in a fast-moving area of AI research, working alongside faculty across computer science, urban planning, and smart-city infrastructure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" style="padding-top:8px;">
+      <div class="team">
+        <div>
+          <h2>Three FAU labs, one research team</h2>
+          <p>Faculty from computer science, urban planning, and FAU I&#8209;SMART lead graduate and undergraduate researchers, with underclass students joining for multiple semesters.</p>
+          <a class="btn btn-light" href="people/index.html">Meet the team</a>
+        </div>
+        <div class="faces" aria-label="Team members">
+          <a href="people/index.html#faculty"><img src="assets/team/imteaj.jpg" alt="Dr. Ahmed Imteaj" title="Dr. Ahmed Imteaj" /></a>
+          <a href="people/index.html#faculty"><img src="assets/team/wakefield.jpg" alt="Dr. Stephanie Wakefield" title="Dr. Stephanie Wakefield" /></a>
+          <a href="people/index.html#faculty"><img src="assets/team/hallstrom.jpg" alt="Dr. Jason Hallstrom" title="Dr. Jason Hallstrom" /></a>
+          <a href="people/index.html#students"><img src="assets/team/zarif-hossain.jpg" alt="Md Zarif Hossain" title="Md Zarif Hossain" /></a>
+          <a href="people/index.html#students"><img src="assets/team/muftiqur-rahman.jpg" alt="Muftiqur Rahman" title="Muftiqur Rahman" /></a>
+          <a href="people/index.html#students"><img src="assets/team/awal-ahmed-fime.jpg" alt="Awal Ahmed Fime" title="Awal Ahmed Fime" /></a>
+          <a href="people/index.html#students"><img src="assets/team/alexandra-sanzare.jpg" alt="Alexandra Sanzare" title="Alexandra Sanzare" /></a>
+          <a href="people/index.html#students"><img src="assets/team/daniel-marsh.jpg" alt="Daniel Marsh" title="Daniel Marsh" /></a>
+          <a href="people/index.html#students"><img src="assets/team/evelyn-ly.jpg" alt="Evelyn Ly" title="Evelyn Ly" /></a>
+          <a href="people/index.html#students"><img src="assets/team/diego-astudillo.jpg" alt="Diego Astudillo" title="Diego Astudillo" /></a>
+          <a href="people/index.html#students"><img src="assets/team/shelly-abramov.jpg" alt="Shelly Abramov" title="Shelly Abramov" /></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" style="padding-top:8px;">
+      <div class="more">
+        <a href="project/index.html">
+          <img src="assets/pipeline-diagram.jpg" alt="" />
+          <div><h3>Project overview</h3><p>The text-to-image pipeline today, the roadmap to video, and expected impact.</p></div>
         </a>
-        <a class="pagecard" href="people/index.html">
-          <span class="tag">People</span>
-          <h3>People</h3>
-          <p>The three faculty leads and 13-student research team standing up CoastSight as a Vertically Integrated Project.</p>
-          <span class="go">Meet the team →</span>
-        </a>
-        <a class="pagecard" href="dashboard/index.html">
-          <span class="tag">Dashboard</span>
-          <h3>VIP Action Plan Dashboard</h3>
-          <p>A live task tracker, recruitment &amp; launch timeline, and funding snapshot for standing up the CoastSight VIP research team.</p>
-          <span class="go">Open the dashboard →</span>
+        <a href="dashboard/index.html">
+          <span class="glyph" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+          <div><h3>Action-plan dashboard</h3><p>Tasks, recruitment timeline, and budget for launching the VIP team.</p></div>
         </a>
       </div>
     </section>
@@ -200,9 +328,62 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div>© 2026 CoastSight VIP Research Team.</div>
+      <div>© 2026 CoastSight VIP Research Team · Florida Atlantic University</div>
     </div>
   </footer>
 
+<script>
+(function(){
+  const answers = {
+    bridge:   ["What happened to the bridge?", "A section of the coastal bridge has collapsed into the water. Treat the crossing as closed and route vehicles around it."],
+    boat:     ["What is this boat doing?", "An inflatable rescue boat with several responders is moving through floodwater toward the shore, likely to reach stranded residents."],
+    vehicle:  ["Can emergency vehicles get through?", "An ambulance and a fire truck are moving along a partly flooded street. Water looks shallow enough here, but the road ahead is deeper."],
+    flood:    ["Is this road passable?", "The road is submerged along most of its length. The water looks too deep for ordinary cars; mark it unsafe."],
+    blocked:  ["What's blocking this road?", "Stalled vehicles and debris block this stretch. Responders will need another route or clearing equipment."],
+    synthetic:["Are these frames real?", "No. These frames are generated from a text prompt, creating realistic training footage for situations where real video is scarce."]
+  };
+  const ask = document.getElementById('ask'), out = document.getElementById('answer');
+  const controls = document.querySelectorAll('[data-k]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const si=document.querySelector('.scene-img'); si.style.setProperty('--w', si.offsetWidth+'px');
+  let timer;
+  function show(k){
+    controls.forEach(c => c.setAttribute('aria-pressed', c.dataset.k === k ? 'true' : 'false'));
+    const [q, a] = answers[k];
+    ask.textContent = q;
+    out.classList.remove('idle');
+    clearInterval(timer);
+    if (reduce){ out.textContent = a; return; }
+    let i = 0; out.textContent = '';
+    const caret = document.createElement('span'); caret.className = 'caret';
+    const text = document.createTextNode(''); out.append(text, caret);
+    timer = setInterval(() => {
+      i += 2; text.data = a.slice(0, i);
+      if (i >= a.length){ clearInterval(timer); setTimeout(() => caret.remove(), 1200); }
+    }, 18);
+  }
+  controls.forEach(c => c.addEventListener('click', () => show(c.dataset.k)));
+  document.querySelectorAll('.hotspot').forEach(h => h.setAttribute('aria-label', h.querySelector('.tip').textContent));
+
+  // Tabs
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function select(t, focus){
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(x.getAttribute('aria-controls'));
+      p.hidden = !on; if (on){ p.classList.remove('reveal'); void p.offsetWidth; p.classList.add('reveal'); }
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const d = {ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1}[e.key];
+      if (d){ e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+})();
+</script>
 </body>
 </html>
