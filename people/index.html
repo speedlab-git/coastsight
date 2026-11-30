@@ -57,7 +57,6 @@
   .fcard:hover{ box-shadow:0 22px 40px rgba(10,47,82,.16); border-color:color-mix(in srgb, var(--accent) 45%, #fff); }
   .fband{ height:64px; background:var(--band); position:relative; }
   .fband{ border-bottom:0; }
-  .fband::before{ content:""; position:absolute; inset:0; background:radial-gradient(circle at 1px 1px, rgba(255,255,255,.18) 1px, transparent 0) 0 0/14px 14px; }
   .fband .lab{ position:absolute; right:12px; top:12px; font:700 12px/1 var(--sans); color:#fff; background:rgba(0,0,0,.18); padding:6px 9px; border-radius:999px; }
   .fbody{ padding:0 20px 20px; display:flex; flex-direction:column; gap:10px; }
   .fav{ position:relative; z-index:1; width:80px; height:80px; border-radius:18px; overflow:hidden; margin-top:-40px; border:4px solid #fff; box-shadow:0 8px 20px rgba(10,47,82,.18); }
@@ -68,7 +67,7 @@
   .chip-row{ display:flex; flex-wrap:wrap; gap:6px; }
   .chip{ font-size:12px; font-weight:600; padding:5px 10px; border-radius:999px; background:color-mix(in srgb, var(--accent) 10%, #fff); color:color-mix(in srgb, var(--accent) 80%, #132435); }
 
-  /* ---------- Faculty: tilt + expertise explorer ---------- */
+  /* ---------- Faculty: tilt ---------- */
   .faculty-grid{ perspective:1100px; }
   .fcard{ position:relative; transform-style:preserve-3d; transition:transform .25s ease, box-shadow .25s, opacity .3s, filter .3s; will-change:transform; }
   .fcard.tilting{ transition:transform .06s linear, box-shadow .25s, opacity .3s, filter .3s; }
@@ -79,19 +78,26 @@
   .fcard:hover .fav{ transform:translateZ(30px) scale(1.06); }
   .fband::after{ content:""; position:absolute; inset:0; background:linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%); background-size:250% 100%; background-position:120% 0; transition:background-position .9s ease; }
   .fcard:hover .fband::after{ background-position:-40% 0; }
-  .faculty-grid.focus .fcard:not(.match){ opacity:.4; filter:grayscale(.6); }
-  .faculty-grid.focus .fcard.match{ box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 55%, #fff), 0 18px 36px rgba(10,47,82,.14); }
-  .chip{ transition:background .2s, color .2s, transform .2s, box-shadow .2s; }
-  .chip.hit{ background:var(--accent); color:#fff; transform:translateY(-2px); box-shadow:0 6px 14px color-mix(in srgb, var(--accent) 35%, transparent); }
-  .xp{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:-8px 0 18px; }
-  .xp .lead{ font-size:14px; color:var(--muted); margin-right:4px; }
-  .xpbtn{ font:600 13px/1 var(--sans); color:var(--text); background:#fff; border:1px solid var(--border); border-radius:999px; padding:8px 12px; cursor:pointer; display:inline-flex; align-items:center; gap:7px; transition:border-color .2s, background .2s, color .2s; }
-  .xpbtn .dots{ display:inline-flex; gap:3px; }
-  .xpbtn .dots i{ width:8px; height:8px; border-radius:50%; }
-  .xpbtn:hover{ border-color:var(--teal); }
-  .xpbtn[aria-pressed="true"]{ background:var(--navy); color:#fff; border-color:var(--navy); }
-  .xpbtn.shared{ font-weight:700; }
-  .xpnote{ width:100%; font-size:13px; color:var(--muted); min-height:1.2em; margin-top:2px; }
+
+  /* ---------- Faculty: dark section ---------- */
+  .facwrap{ padding:60px 0 64px; margin-top:0; color:#fff;
+    background:
+      radial-gradient(520px 300px at 8% 0%, rgba(110,98,194,.45), transparent 65%),
+      radial-gradient(520px 300px at 55% 110%, rgba(47,143,162,.40), transparent 65%),
+      radial-gradient(480px 300px at 100% 10%, rgba(201,103,95,.35), transparent 65%),
+      linear-gradient(180deg, #0B2340, #081A30); }
+  .facwrap .section-head h2{ color:#fff; }
+  .facwrap .section-head p{ color:rgba(255,255,255,.7); }
+  .facwrap .fcard{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); color:#fff; backdrop-filter:blur(6px); }
+  .facwrap .fcard:hover{ border-color:color-mix(in srgb, var(--accent) 70%, #fff); box-shadow:0 24px 48px rgba(0,0,0,.45), 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .facwrap .fband{ height:76px; }
+  .facwrap .fav{ border-color:#0F2A4A; box-shadow:0 10px 24px rgba(0,0,0,.4); }
+  .facwrap .fname{ color:#fff; }
+  .facwrap .frole{ color:var(--light); }
+  .facwrap .faffil{ color:rgba(255,255,255,.72); }
+  .facwrap .chip{ background:color-mix(in srgb, var(--accent) 28%, transparent); color:#fff; border:1px solid color-mix(in srgb, var(--accent) 55%, transparent); }
+  .facwrap .fband .lab{ background:rgba(0,0,0,.28); }
+  .facwrap .glare{ mix-blend-mode:overlay; }
 
   /* ---------- Filter: class ladder ---------- */
   .filter{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:18px; }
@@ -104,7 +110,6 @@
   .rung .faces{ position:absolute; right:12px; bottom:12px; display:flex; opacity:0; transform:translateY(6px); transition:opacity .25s, transform .25s; }
   .rung:hover .faces, .rung:focus-visible .faces, .rung[aria-pressed="true"] .faces{ opacity:1; transform:none; }
   .rung .faces img, .rung .faces i{ width:30px; height:30px; border-radius:50%; object-fit:cover; border:2px solid #fff; margin-left:-8px; background:rgba(255,255,255,.35); display:block; }
-  .rung::before{ content:""; position:absolute; inset:0; background:radial-gradient(circle at 1px 1px, rgba(255,255,255,.18) 1px, transparent 0) 0 0/14px 14px; pointer-events:none; }
   .rung .icon{ position:absolute; right:12px; top:12px; width:22px; height:22px; opacity:.55; }
   .rung:hover .icon, .rung[aria-pressed="true"] .icon{ opacity:0; }
   .ladder.filtered .rung:not([aria-pressed="true"]){ opacity:.35; }
@@ -206,10 +211,11 @@
       </div>
     </section>
 
-    <section class="section container" id="faculty" style="scroll-margin-top:70px;">
-      <div class="section-head"><h2>Faculty leads</h2></div>
-      <div class="xp" id="xp"><span class="lead">Explore expertise:</span></div>
-      <div class="faculty-grid" id="facGrid"></div>
+    <section class="facwrap" id="faculty" style="scroll-margin-top:70px;">
+      <div class="container">
+        <div class="section-head"><h2>Faculty leads</h2><p>Three FAU labs leading CoastSight across AI, urban planning, and smart-city research.</p></div>
+        <div class="faculty-grid" id="facGrid"></div>
+      </div>
     </section>
 
     <section class="section container" id="students" style="padding-top:8px;scroll-margin-top:70px;">
@@ -259,11 +265,11 @@
 (function(){
   const T = '../assets/team/';
   const FAC = [
-    { name:'Dr. Ahmed Imteaj', img:'imteaj.jpg', role:'Electrical Engineering and Computer Science', lab:'SPEED Lab', band:'linear-gradient(120deg,#8576C9,#6A86BE)', accent:'#5A4BAE',
+    { name:'Dr. Ahmed Imteaj', img:'imteaj.jpg', role:'Electrical Engineering and Computer Science', lab:'SPEED Lab', band:'linear-gradient(120deg,#6E5BD8,#3E7BD6)', accent:'#7A68E0', light:'#B9AEFF',
       affil:'Director, SPEED Lab (Secure Prediction, Edge AI & Multimodal LLM Lab). Faculty Fellow, FAU I‑SMART.', chips:['Artificial Intelligence','Edge AI','Multimodal LLMs','Generative AI'] },
-    { name:'Dr. Stephanie Wakefield', img:'wakefield.jpg', role:'Urban and Regional Planning', lab:'VPT Lab', band:'linear-gradient(120deg,#4E979C,#77B79A)', accent:'#2E7C80',
+    { name:'Dr. Stephanie Wakefield', img:'wakefield.jpg', role:'Urban and Regional Planning', lab:'VPT Lab', band:'linear-gradient(120deg,#11939E,#38B48A)', accent:'#1FA6A0', light:'#8EE6DA',
       affil:'Director, Visual Planning Technology (VPT) Lab.', chips:['Planning Technologies','Spatial Analytics','Coastal Resilience'] },
-    { name:'Dr. Jason Hallstrom', img:'hallstrom.jpg', role:'Electrical Engineering and Computer Science', lab:'I‑SMART', band:'linear-gradient(120deg,#D28A5E,#DFB373)', accent:'#B0602E',
+    { name:'Dr. Jason Hallstrom', img:'hallstrom.jpg', role:'Electrical Engineering and Computer Science', lab:'I‑SMART', band:'linear-gradient(120deg,#E0703A,#E9A643)', accent:'#E08A3E', light:'#FFC896',
       affil:'Executive Director, I‑SMART (Institute for Smarter Cities, Spaces, and Health).', chips:['Smart Cities','Infrastructure Resilience','Disaster Monitoring','Edge AI'] }
   ];
   const GROUPS = [
@@ -292,7 +298,7 @@
   GROUPS.forEach(g => g.people.forEach(p => { if (!p.tbd) PEOPLE.push({ ...p, pc:g.hex, g:g.k }); }));
 
   document.getElementById('facGrid').innerHTML = FAC.map(f => `
-    <button class="fcard" data-p="${slug(f.name)}" style="--band:${f.band};--accent:${f.accent}"><span class="glare" aria-hidden="true"></span>
+    <button class="fcard" data-p="${slug(f.name)}" style="--band:${f.band};--accent:${f.accent};--light:${f.light}"><span class="glare" aria-hidden="true"></span>
       <div class="fband"><span class="lab">${esc(f.lab)}</span></div>
       <div class="fbody">
         <div class="fav"><img src="${T}${f.img}" alt="" /></div>
@@ -302,27 +308,7 @@
       </div>
     </button>`).join('');
 
-  // Expertise explorer
-  const facGrid = document.getElementById('facGrid'), xp = document.getElementById('xp');
-  const ALLX = [...new Set(FAC.flatMap(f => f.chips))];
-  const owners = x => FAC.filter(f => f.chips.includes(x));
-  xp.insertAdjacentHTML('beforeend', ALLX.map(x => { const o = owners(x);
-    return `<button class="xpbtn ${o.length>1?'shared':''}" data-x="${esc(x)}" aria-pressed="false"><span class="dots" aria-hidden="true">${o.map(f => `<i style="background:${f.accent}"></i>`).join('')}</span>${esc(x)}</button>`; }).join('') + '<div class="xpnote" id="xpnote" aria-live="polite"></div>');
-  let pinned = null;
-  function focusX(x){
-    facGrid.classList.toggle('focus', !!x);
-    facGrid.querySelectorAll('.fcard').forEach((c,i) => c.classList.toggle('match', !!x && FAC[i].chips.includes(x)));
-    facGrid.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('hit', !!x && ch.dataset.x === x));
-    xp.querySelectorAll('.xpbtn').forEach(b => b.setAttribute('aria-pressed', b.dataset.x === pinned ? 'true' : 'false'));
-    const o = x ? owners(x).map(f => f.name.replace('Dr. ','')) : [];
-    document.getElementById('xpnote').textContent = !x ? 'Areas marked with more than one dot are shared across faculty.' : o.length > 1 ? `${x} is shared by ${o.join(' and ')}.` : `${x}: ${o[0]}.`;
-  }
-  xp.addEventListener('click', e => { const b = e.target.closest('.xpbtn'); if (!b) return; pinned = pinned === b.dataset.x ? null : b.dataset.x; focusX(pinned); });
-  xp.addEventListener('mouseover', e => { const b = e.target.closest('.xpbtn'); if (b) focusX(b.dataset.x); });
-  xp.addEventListener('mouseleave', () => focusX(pinned));
-  facGrid.addEventListener('mouseover', e => { const c = e.target.closest('.chip'); if (c) focusX(c.dataset.x); });
-  facGrid.addEventListener('mouseout', e => { if (e.target.closest('.chip')) focusX(pinned); });
-  focusX(null);
+  const facGrid = document.getElementById('facGrid');
 
   // 3D tilt + glare
   if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches){
